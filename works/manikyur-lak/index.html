@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия маникюра Лак</title>
+<meta name="claude:search" content="Демо-сайт студии маникюра и педикюра: фото мастера за работой, галерея работ с фотографиями дизайнов ногтей, прайс с длительностью процедур, стерилизация инструментов и запись. Вишнёво-красный дизайн с чёрным. Пример лендинга ногтевой студии, nail bar, для портфолио.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@600;800&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#c8102e;--rd:#9c0c24;--k:#121012;--w:#fff;--p:#ffc9d4;--s:#fff3f5;--mut:#6f5a5f;--line:#f1dde2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--w);color:var(--k);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Montserrat Alternates",Montserrat,sans-serif;line-height:1.05;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.8vw,78px)}
+h2{font-size:clamp(30px,4vw,50px)}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(52px,7vw,110px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--k);color:var(--w);font:700 16px Montserrat,sans-serif;text-decoration:none;border:2px solid var(--k);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--w);border-color:rgba(255,255,255,.7)}
+.btn.r{background:var(--r);border-color:var(--r)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+
+.demo{background:var(--k);color:#d9c3c8;text-align:center;font-size:14px;padding:8px 16px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{font-family:"Montserrat Alternates",sans-serif;font-weight:800;font-size:26px;text-decoration:none;color:var(--r)}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--r)}
+nav .btn{min-height:44px;padding:0 20px;background:var(--r);border-color:var(--r)}
+@media(max-width:860px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--r);color:var(--w);min-height:min(86vh,760px)}
+.hero .txt{padding:clamp(40px,6vw,96px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.hero .lead{font-size:clamp(17px,1.5vw,20px)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .nums{display:flex;gap:clamp(20px,4vw,48px);flex-wrap:wrap;margin-top:40px}
+.hero .nums b{display:block;font-family:"Montserrat Alternates",sans-serif;font-size:clamp(30px,3.4vw,44px);line-height:1}
+.hero .nums span{font-size:14px;opacity:.85}
+.hero .ph{position:relative;min-height:400px}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .ph{min-height:80vw}}
+
+.works .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.w{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:7/8;margin:0}
+.w img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.w:hover img{transform:scale(1.06)}
+.w figcaption{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,255,255,.94);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.3}
+.w figcaption span{display:block;color:var(--r);font-size:14px}
+
+.price{background:var(--s)}
+.price .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.price h2{grid-column:1/-1;margin:0 0 8px}
+@media(max-width:860px){.price .in{grid-template-columns:minmax(0,1fr)}}
+.group{background:var(--w);border-radius:26px;padding:clamp(20px,3vw,34px)}
+.group h3{font-size:24px;font-weight:800;margin-bottom:8px}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pi:last-child{border-bottom:0}
+.pi small{color:var(--mut);font-size:14px}
+.pi b{font-size:18px;white-space:nowrap;text-align:right}
+.pi .t{color:var(--mut);font-size:13px;text-align:right}
+.price .note{grid-column:1/-1;font-size:14px;color:var(--mut);margin:0}
+
+.safe{background:var(--k);color:var(--w)}
+.safe .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:860px){.safe .in{grid-template-columns:minmax(0,1fr)}}
+.safe img{border-radius:28px;width:100%;aspect-ratio:1;object-fit:cover}
+.srow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+@media(max-width:480px){.srow{grid-template-columns:minmax(0,1fr)}}
+.st{border-top:3px solid var(--r);padding-top:14px}
+.st b{font-family:"Montserrat Alternates",sans-serif;font-size:36px;color:var(--p);line-height:1}
+.st h3{margin:8px 0 4px}
+.st p{opacity:.8;margin:0;font-size:15px}
+
+.book{background:var(--r);color:var(--w)}
+.book .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:860px){.book .in{grid-template-columns:minmax(0,1fr)}}
+.hours{list-style:none;padding:0;margin:24px 0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+form{display:grid;gap:16px;background:var(--w);color:var(--k);border-radius:28px;padding:clamp(22px,3vw,40px)}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+input,select{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:16px Montserrat,sans-serif;background:#fff;color:var(--k)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.ok{display:none;font-weight:700;color:var(--r);margin:0}
+
+footer{background:var(--k);color:#bfa9ad;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--w);font-size:22px}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт для портфолио: студия вымышленная, цены условные.</div>
+<nav aria-label="Главное меню">
+  <div class="in">
+    <a class="logo" href="#top">лак</a>
+    <ul>
+      <li><a href="#works">Работы</a></li>
+      <li><a href="#price">Цены</a></li>
+      <li><a href="#safe">Стерильность</a></li>
+    </ul>
+    <a class="btn" href="#book">Записаться</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="txt">
+    <h1>Маникюр, который держится три недели</h1>
+    <p class="lead">Аккуратный аппаратный маникюр, покрытие гель-лаком и больше двухсот оттенков в палитре. Стерильные инструменты и мастера, которые не торопятся.</p>
+    <div class="acts">
+      <a class="btn" href="#book">Записаться</a>
+      <a class="btn o" href="#works">Смотреть работы</a>
+    </div>
+    <div class="nums">
+      <div><b>200+</b><span>оттенков гель-лака</span></div>
+      <div><b>3 недели</b><span>носки без сколов</span></div>
+      <div><b>4 этапа</b><span>стерилизации</span></div>
+    </div>
+  </div>
+  <div class="ph"><img src="img/hero.jpg" alt="Мастер делает маникюр клиентке"></div>
+</header>
+
+<section class="works band" id="works">
+  <div class="in">
+    <div class="head">
+      <h2>Наши работы</h2>
+      <p>Принесите фото понравившегося дизайна, и мастер повторит идею.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="price band" id="price">
+  <div class="in" id="plist"></div>
+</section>
+
+<section class="safe band" id="safe">
+  <div class="in">
+    <img src="img/shelf.jpg" alt="Полки с флаконами гель-лака разных оттенков" loading="lazy">
+    <div>
+      <h2>Инструменты стерильные. Всегда.</h2>
+      <p>Каждый набор проходит четыре этапа обработки. Крафт-пакет с инструментами мастер вскрывает при вас.</p>
+      <div class="srow">
+        <div class="st"><b>1</b><h3>Дезинфекция</h3><p>Сразу после клиента инструменты погружают в раствор.</p></div>
+        <div class="st"><b>2</b><h3>Очистка</h3><p>Ультразвуковая мойка убирает частицы из всех зазоров.</p></div>
+        <div class="st"><b>3</b><h3>Сухожар</h3><p>Стерилизация при 180 °C и запечатывание в крафт-пакет.</p></div>
+        <div class="st"><b>4</b><h3>Одноразовое</h3><p>Пилки, бафы и салфетки у каждого клиента новые.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book band" id="book">
+  <div class="in">
+    <div>
+      <h2>Запишитесь</h2>
+      <p>Оставьте заявку, и администратор перезвонит, чтобы подобрать удобное время.</p>
+      <ul class="hours">
+        <li><span>Каждый день</span><span>8:00 — 21:00</span></li>
+      </ul>
+    </div>
+    <form id="f">
+      <div><label for="b-svc">Услуга</label><select id="b-svc"></select></div>
+      <div class="two">
+        <div><label for="b-date">Дата</label><input type="date" id="b-date" required></div>
+        <div><label for="b-time">Время</label><select id="b-time"><option>Утро</option><option selected>День</option><option>Вечер</option></select></div>
+      </div>
+      <div class="two">
+        <div><label for="b-name">Имя</label><input id="b-name" required></div>
+        <div><label for="b-phone">Ваш телефон</label><input id="b-phone" type="tel" required></div>
+      </div>
+      <button class="btn r" type="submit">Записаться</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <span class="logo">лак</span>
+    <span>Демо-проект для портфолио. Фото: Unsplash.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const works = [
+    ['g-red', 'Красный с надписью', 'от 50 BYN'], ['g-nude', 'Нюд', 'от 45 BYN'], ['g-art', 'Дизайн с фольгой', 'от 60 BYN'], ['g-winter', 'Зимний рисунок', 'от 65 BYN'],
+    ['g-dark', 'Тёмный глянец', 'от 45 BYN'], ['g-gold', 'Золотая втирка', 'от 55 BYN'], ['g-pastel', 'Пастель с декором', 'от 60 BYN'], ['g-milk', 'Молочный', 'от 45 BYN']
+  ];
+  document.getElementById('gal').innerHTML = works.map(([img, n, p]) =>
+    `<figure class="w"><img src="img/${img}.jpg" alt="Маникюр: ${n}" loading="lazy"><figcaption>${n}<span>${p}</span></figcaption></figure>`).join('');
+
+  const price = {
+    'Маникюр': [['Маникюр без покрытия', 'Аппаратный или комбинированный', 25, '1 ч'], ['Маникюр + гель-лак', 'Выравнивание и любой оттенок', 45, '2 ч'], ['Снятие + маникюр + гель-лак', 'Если покрытие сделано не у нас', 50, '2 ч 15 мин'], ['Наращивание', 'Длина до второго размера', 70, '3 ч'], ['Мужской маникюр', 'Без покрытия', 25, '1 ч']],
+    'Педикюр': [['Педикюр без покрытия', 'Пальчики и стопы', 45, '1 ч 15 мин'], ['Педикюр + гель-лак', 'Полный уход и покрытие', 60, '1 ч 45 мин'], ['Только пальчики + гель-лак', 'Без обработки стоп', 45, '1 ч 15 мин'], ['Маникюр + педикюр', 'С покрытием, два мастера', 95, '2 ч']]
+  };
+  document.getElementById('plist').innerHTML = '<h2>Услуги и цены</h2>' + Object.entries(price).map(([g, rows]) => `
+    <div class="group"><h3>${g}</h3>${rows.map(([n, d, p, t]) => `<div class="pi"><span>${n}</span><b>${p} BYN</b><small>${d}</small><span class="t">${t}</span></div>`).join('')}</div>`).join('') +
+    '<p class="note">Цены в белорусских рублях. Дизайн — от 2 BYN за ноготь.</p>';
+
+  document.getElementById('b-svc').innerHTML = Object.values(price).flat().map(r => `<option>${r[0]}</option>`).join('');
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('b-date').value = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = document.getElementById('ok');
+    ok.textContent = 'Это демо-форма: запись никуда не отправлена.';
+    ok.style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
