@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Салон красоты Пион</title>
+<meta name="claude:search" content="Демо-сайт салона красоты: фото укладки в арке, направления с фотографиями (волосы, окрашивание, макияж, уход за лицом, брови), прайс по вкладкам, команда мастеров с фото и онлайн-запись с выбором времени. Нежно-розовый элегантный дизайн. Пример лендинга бьюти-салона для портфолио.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7e1dc;--k:#2a1b1f;--f:#b83a62;--w:#fffaf8;--mut:#7d6267;--line:#eccfc9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--w);color:var(--k);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1;margin:0 0 .45em;font-weight:600;font-variant-numeric:lining-nums}
+h1{font-size:clamp(50px,7.4vw,104px)}
+h2{font-size:clamp(38px,5vw,64px)}
+h3{font-size:28px;font-weight:600}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--f)}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(56px,7vw,120px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--k);color:var(--w);font:700 15px Manrope,sans-serif;text-decoration:none;border:1.5px solid var(--k);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--f);border-color:var(--f)}
+.btn.o{background:transparent;color:var(--k)}
+.btn.o:hover{background:var(--k);color:var(--w);border-color:var(--k)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--f);outline-offset:3px}
+
+.demo{background:var(--k);color:#e5cfd2;text-align:center;font-size:14px;padding:8px 16px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,250,248,.94);backdrop-filter:blur(8px);padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:32px;text-decoration:none;letter-spacing:.02em}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--f)}
+nav .btn{min-height:44px;padding:0 22px}
+@media(max-width:880px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+.hero{background:var(--bg)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero .lead{font-size:clamp(17px,1.5vw,19px)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .arch{position:relative}
+.hero .arch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 28px 28px}
+.hero .stamp{position:absolute;left:-18px;bottom:40px;background:var(--w);border-radius:20px;padding:16px 20px;box-shadow:0 14px 40px rgba(42,27,31,.15)}
+.hero .stamp b{font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--f);display:block;line-height:1}
+.hero .stamp span{font-size:14px;color:var(--mut)}
+.perks{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;list-style:none;padding:0}
+.perks li{background:var(--w);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .arch{max-width:460px;margin:0 auto;width:100%}.hero .stamp{left:8px}}
+
+.dirs .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.dgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dir{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:7/9;display:flex;align-items:flex-end;text-decoration:none;color:var(--w)}
+.dir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dir:hover img{transform:scale(1.06)}
+.dir::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,27,31,0) 45%,rgba(42,27,31,.85))}
+.dir .b{position:relative;z-index:1;padding:18px}
+.dir h3{margin:0;font-size:clamp(20px,1.9vw,26px);line-height:1.05}
+.dir span{font-size:14px;opacity:.9}
+
+.wide{padding:0}
+.wide img{width:100%;height:clamp(260px,38vw,520px);object-fit:cover}
+
+.price{background:var(--bg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 28px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--k);background:transparent;color:var(--k);font:500 15px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--k);color:var(--w)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 56px;background:var(--w);border-radius:28px;padding:clamp(12px,2vw,28px) clamp(20px,3vw,40px)}
+.pi{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pi small{display:block;color:var(--mut);font-size:14px}
+.pi b{white-space:nowrap;font-size:17px;font-variant-numeric:lining-nums tabular-nums}
+.price .note{font-size:14px;color:var(--mut);margin-top:18px}
+
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:32px}
+@media(max-width:1000px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.people{grid-template-columns:minmax(0,1fr)}}
+.pp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 22px 22px;margin-bottom:14px}
+.pp h3{margin:0 0 2px}
+.pp p{color:var(--mut);margin:0}
+.team .note{font-size:14px;color:var(--mut);margin-top:20px}
+
+.book{background:var(--k);color:var(--w)}
+.book .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:860px){.book .in{grid-template-columns:minmax(0,1fr)}}
+.book h2 em{color:#f3a7bd}
+.hours{list-style:none;padding:0;margin:24px 0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #4a353a}
+form{display:grid;gap:18px;background:var(--w);color:var(--k);border-radius:28px;padding:clamp(22px,3vw,40px)}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+input,select{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:16px Manrope,sans-serif;background:#fff;color:var(--k)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.slots button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:500 15px Manrope,sans-serif;color:var(--k);cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--f);border-color:var(--f);color:#fff}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.ok{display:none;font-weight:700;color:var(--f);margin:0}
+
+footer{background:var(--k);color:#bfa7ac;font-size:14px;border-top:1px solid #4a353a}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--w);font-size:26px}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт для портфолио: салон вымышленный, цены условные.</div>
+<nav aria-label="Главное меню">
+  <div class="in">
+    <a class="logo" href="#top">Пион</a>
+    <ul>
+      <li><a href="#dirs">Направления</a></li>
+      <li><a href="#price">Цены</a></li>
+      <li><a href="#team">Команда</a></li>
+    </ul>
+    <a class="btn" href="#book">Записаться</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="in">
+    <div>
+      <h1>Красота <em>без спешки</em></h1>
+      <p class="lead">Стрижки и окрашивание, макияж, уход за лицом и брови в одном салоне. Перед каждой процедурой мастер бесплатно консультирует и подбирает уход именно под вас.</p>
+      <div class="acts">
+        <a class="btn" href="#book">Записаться онлайн</a>
+        <a class="btn o" href="#price">Смотреть цены</a>
+      </div>
+      <ul class="perks"><li>Кофе и чай для гостей</li><li>Только профессиональная косметика</li><li>Подарочные сертификаты</li></ul>
+    </div>
+    <div class="arch">
+      <img src="img/hero.jpg" alt="Мастер делает локоны плойкой">
+      <div class="stamp"><b>5</b><span>направлений<br>в одном салоне</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="dirs band" id="dirs">
+  <div class="in">
+    <div class="head">
+      <h2>Что мы <em>делаем</em></h2>
+      <p>Выберите направление, чтобы сразу перейти к ценам.</p>
+    </div>
+    <div class="dgrid" id="dgrid"></div>
+  </div>
+</section>
+
+<section class="wide" aria-label="Интерьер салона">
+  <img src="img/interior.jpg" alt="Мастер делает укладку феном" loading="lazy">
+</section>
+
+<section class="price band" id="price">
+  <div class="in">
+    <h2>Услуги <em>и цены</em></h2>
+    <div class="tabs" role="tablist" aria-label="Разделы прайса" id="tabs"></div>
+    <div class="plist" id="plist"></div>
+    <p class="note">Цены в белорусских рублях. Стоимость окрашивания зависит от длины и густоты волос, точную назовём на консультации.</p>
+  </div>
+</section>
+
+<section class="team band" id="team">
+  <div class="in">
+    <h2>Наша <em>команда</em></h2>
+    <p>Каждый мастер ведёт своё направление и сам записывает клиентов, поэтому вы всегда попадаете к тому, кого выбрали.</p>
+    <div class="people" id="people"></div>
+    <p class="note">Фото и имена мастеров — примерные, для демонстрации.</p>
+  </div>
+</section>
+
+<section class="book band" id="book">
+  <div class="in">
+    <div>
+      <h2>Запишитесь <em>онлайн</em></h2>
+      <p>Выберите услугу, день и свободное время. Администратор перезвонит и подтвердит запись.</p>
+      <ul class="hours">
+        <li><span>Понедельник — суббота</span><span>9:00 — 21:00</span></li>
+        <li><span>Воскресенье</span><span>10:00 — 18:00</span></li>
+      </ul>
+    </div>
+    <form id="f">
+      <div><label for="b-svc">Услуга</label><select id="b-svc"></select></div>
+      <div><label for="b-date">День</label><input type="date" id="b-date" required></div>
+      <div><label id="slots-l">Свободное время</label><div class="slots" id="slots" role="group" aria-labelledby="slots-l"></div></div>
+      <div class="two">
+        <div><label for="b-name">Имя</label><input id="b-name" required></div>
+        <div><label for="b-phone">Ваш телефон</label><input id="b-phone" type="tel" required></div>
+      </div>
+      <button class="btn" type="submit">Записаться</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <span class="logo">Пион</span>
+    <span>Демо-проект для портфолио. Фото: Unsplash.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const price = {
+    'Волосы': [['Женская стрижка', 'С мытьём и укладкой', 45], ['Мужская стрижка', 'Машинка и ножницы', 25], ['Детская стрижка', 'До 12 лет', 20], ['Укладка', 'Локоны, волны, объём', 30], ['Уход-восстановление', 'Маска и массаж головы', 35]],
+    'Окрашивание': [['Окрашивание корней', 'До 3 см', 60], ['Окрашивание в один тон', 'Средняя длина', 90], ['Тонирование', 'После осветления', 70], ['Сложное окрашивание', 'Airtouch, шатуш, балаяж', 180]],
+    'Макияж': [['Дневной макияж', '45 минут', 40], ['Вечерний макияж', '1 час', 55], ['Свадебный образ', 'С пробным макияжем', 120]],
+    'Лицо': [['Комбинированная чистка', 'С маской', 65], ['Пилинг', 'Подбор по типу кожи', 55], ['Массаж лица', '40 минут', 45]],
+    'Брови': [['Коррекция бровей', 'Воск или пинцет', 18], ['Окрашивание бровей', 'Краска или хна', 20], ['Ламинирование ресниц', 'С окрашиванием', 55]]
+  };
+  const dirs = [['d-hair', 'Волосы', 'Волосы'], ['d-color', 'Окрашивание', 'Окрашивание'], ['d-makeup', 'Макияж', 'Макияж'], ['d-face', 'Лицо', 'Лицо'], ['d-brows', 'Брови и ресницы', 'Брови']];
+  const minP = k => Math.min(...price[k].map(r => r[2]));
+  document.getElementById('dgrid').innerHTML = dirs.map(([img, h, k]) =>
+    `<a class="dir" href="#price" data-k="${k}"><img src="img/${img}.jpg" alt="${h}" loading="lazy"><div class="b"><h3>${h}</h3><span>от ${minP(k)} BYN</span></div></a>`).join('');
+
+  const tabs = document.getElementById('tabs'), list = document.getElementById('plist');
+  const show = k => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
+    list.innerHTML = price[k].map(([n, d, p]) => `<div class="pi"><span>${n}<small>${d}</small></span><b>от ${p} BYN</b></div>`).join('');
+  };
+  tabs.innerHTML = Object.keys(price).map(k => `<button role="tab" data-k="${k}" id="pt-${k}">${k}</button>`).join('');
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
+  document.getElementById('dgrid').addEventListener('click', e => { const a = e.target.closest('a'); if (a) show(a.dataset.k); });
+  show('Волосы');
+
+  const team = [['t1', 'Алина', 'Стилист-колорист'], ['t2', 'Мария', 'Парикмахер-стилист'], ['t3', 'Ксения', 'Визажист, брови'], ['t4', 'Ольга', 'Косметолог']];
+  document.getElementById('people').innerHTML = team.map(([img, n, r]) =>
+    `<article class="pp"><img src="img/${img}.jpg" alt="${n}" loading="lazy"><h3>${n}</h3><p>${r}</p></article>`).join('');
+
+  const svcSel = document.getElementById('b-svc');
+  svcSel.innerHTML = Object.entries(price).map(([g, rows]) => `<optgroup label="${g}">${rows.map(r => `<option>${r[0]}</option>`).join('')}</optgroup>`).join('');
+  const date = document.getElementById('b-date');
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  const pad = n => String(n).padStart(2, '0');
+  date.value = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const slots = document.getElementById('slots');
+  let pick = null;
+  const drawSlots = () => {
+    const seed = date.value.split('-').reduce((a, b) => a + +b, 0);
+    const times = ['10:00', '11:00', '12:00', '13:30', '15:00', '16:00', '17:30', '19:00'];
+    pick = null;
+    slots.innerHTML = times.map((tm, i) => {
+      const busy = (seed + i * 3) % 4 === 0;
+      return `<button type="button" aria-pressed="false" ${busy ? 'disabled aria-label="' + tm + ', занято"' : ''}>${tm}</button>`;
+    }).join('');
+  };
+  slots.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    slots.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    pick = b.textContent;
+  });
+  date.addEventListener('change', drawSlots);
+  drawSlots();
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = document.getElementById('ok');
+    ok.textContent = pick ? `Это демо-форма: запись на «${svcSel.value}» в ${pick} никуда не отправлена.` : 'Выберите свободное время.';
+    ok.style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
