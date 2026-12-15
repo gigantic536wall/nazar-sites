@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофейня Двина</title>
+<meta name="claude:search" content="Демо-сайт кофейни с собственной обжаркой: большое фото латте-арта, меню с фотографиями каждого напитка и десерта, зерно на вынос и форма предзаказа. Жёлто-чёрный дизайн с крупными снимками кофе. Пример лендинга кафе для портфолио веб-разработчика.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f4c430;--k:#151311;--w:#fffaf0;--r:#e63b2e;--line:#ebe3cf;--mut:#6f6757}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--w);color:var(--k);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(34px,4.3vw,66px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,50px);letter-spacing:-.01em}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--k);color:var(--y);font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--k);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--k)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+
+.demo{background:var(--r);color:#fff;text-align:center;font-size:14px;font-weight:500;padding:8px 16px}
+nav{position:sticky;top:0;z-index:10;background:rgba(21,19,17,.94);backdrop-filter:blur(8px);color:var(--w);padding:12px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:21px;text-decoration:none;color:var(--y)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-weight:500;opacity:.85}
+nav ul a:hover{opacity:1;color:var(--y)}
+nav .btn{background:var(--y);color:var(--k);border-color:var(--y);min-height:44px;padding:0 20px}
+@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+.hero{background:var(--y);padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(86vh,760px)}
+.hero .txt{padding:clamp(40px,6vw,96px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);font-weight:500}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .ph{position:relative;min-height:360px}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .badge{position:absolute;left:24px;bottom:24px;background:var(--w);border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.hero .badge b{font-family:Unbounded,sans-serif;font-size:28px;color:var(--r)}
+.hero .badge span{font-size:14px;line-height:1.3}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .ph{min-height:56vw}}
+
+.facts{background:var(--k);color:var(--w)}
+.facts .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.facts b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(30px,3.6vw,46px);color:var(--y);line-height:1;margin-bottom:10px}
+.facts p{margin:0;opacity:.8;font-size:15px}
+
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.about img{border-radius:28px;aspect-ratio:1;object-fit:cover;width:100%}
+.about ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.about li{display:flex;gap:14px;align-items:flex-start}
+.about li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:700}
+@media(max-width:820px){.about .in{grid-template-columns:minmax(0,1fr)}}
+
+.menu{background:#fff}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--k);background:transparent;font:600 16px Manrope,sans-serif;color:var(--k);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--k);color:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
+.dish{background:var(--w);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.dish .im{overflow:hidden;aspect-ratio:1}
+.dish img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dish:hover img{transform:scale(1.06)}
+.dish .b{padding:16px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.dish h3{font-family:Manrope,sans-serif;font-weight:700;font-size:18px;margin:0}
+.dish small{color:var(--mut);font-size:14px}
+.dish .pr{margin-top:auto;padding-top:10px;font-family:Unbounded,sans-serif;font-weight:600;font-size:18px}
+.note{font-size:14px;color:var(--mut);margin-top:20px}
+
+.beans{background:var(--k);color:var(--w)}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:32px}
+.pack{position:relative;border-radius:28px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end}
+.pack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pack:hover img{transform:scale(1.05)}
+.pack::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85))}
+.pack .b{position:relative;z-index:1;padding:24px;width:100%}
+.pack h3{font-size:22px;margin-bottom:8px}
+.pack .notes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pack .notes span{font-size:13px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 10px}
+.pack .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pack .pr{font-family:Unbounded,sans-serif;font-size:22px;color:var(--y)}
+.pack .tag{position:absolute;top:18px;left:18px;z-index:1;background:var(--y);color:var(--k);border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px}
+
+.order .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:820px){.order .in{grid-template-columns:minmax(0,1fr)}}
+.hours{list-style:none;padding:0;margin:24px 0}
+.hours li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500}
+.card{background:var(--y);border-radius:28px;padding:clamp(22px,3vw,40px)}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+input,select{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--k);padding:0 14px;font:16px Manrope,sans-serif;background:var(--w);color:var(--k)}
+.ok{font-weight:700;display:none;margin:0}
+
+footer{background:var(--k);color:#bdb5a3;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:18px}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт для портфолио: кофейня вымышленная, цены условные.</div>
+<nav aria-label="Главное меню">
+  <div class="in">
+    <a class="logo" href="#top">Двина</a>
+    <ul>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#beans">Зерно</a></li>
+    </ul>
+    <a class="btn" href="#order">Заказать с собой</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="txt">
+    <h1>Обжариваем сами. Варим при вас.</h1>
+    <p class="lead">Кофейня и маленькая обжарочная в Витебске. Зерно обжариваем каждую неделю небольшими партиями, поэтому в чашке всегда свежий кофе.</p>
+    <div class="acts">
+      <a class="btn" href="#menu">Смотреть меню</a>
+      <a class="btn o" href="#beans">Купить зерно</a>
+    </div>
+  </div>
+  <div class="ph">
+    <img src="img/hero.jpg" alt="Бариста рисует латте-арт молоком в чашке">
+    <div class="badge"><b>7:30</b><span>открываемся<br>в будни</span></div>
+  </div>
+</header>
+
+<section class="facts band" aria-label="Коротко о кофейне">
+  <div class="in">
+    <div><b>1 раз</b><p>в неделю обжариваем новую партию зерна</p></div>
+    <div><b>6 сортов</b><p>моносортов и смесей в работе одновременно</p></div>
+    <div><b>−10%</b><p>на любой напиток в ваш собственный стакан</p></div>
+    <div><b>24 места</b><p>в зале и ещё 8 на летней веранде</p></div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="in">
+    <img src="img/barista.jpg" alt="Бариста наливает молоко в капучино" loading="lazy">
+    <div>
+      <h2>Кофе, в котором мы уверены</h2>
+      <p>Мы сами выбираем зерно у импортёров, сами обжариваем и сами варим. Так мы знаем всё о каждой чашке: откуда зерно, когда оно обжарено и почему у него такой вкус.</p>
+      <ul>
+        <li><i>✓</i><span>Бариста подскажет, что взять, если вы пока не знаете, какой кофе любите.</span></li>
+        <li><i>✓</i><span>Любой напиток сделаем на овсяном, кокосовом или миндальном молоке.</span></li>
+        <li><i>✓</i><span>Завтраки подаём до 12:00, десерты печём каждое утро.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="menu band" id="menu">
+  <div class="in">
+    <div class="head">
+      <h2>Меню</h2>
+      <div class="tabs" role="tablist" aria-label="Разделы меню" id="tabs"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Цены в белорусских рублях. Альтернативное молоко +1 BYN.</p>
+  </div>
+</section>
+
+<section class="beans band" id="beans">
+  <div class="in">
+    <h2>Зерно домой</h2>
+    <p>Пачки по 250 г. Смелем под турку, гейзер, кофемашину или воронку.</p>
+    <div class="packs" id="packs"></div>
+  </div>
+</section>
+
+<section class="order band" id="order">
+  <div class="in">
+    <div>
+      <h2>Закажите заранее</h2>
+      <p>Оставьте заказ на сайте, и к вашему приходу напиток будет готов. Никаких очередей утром.</p>
+      <ul class="hours">
+        <li><span>Понедельник — пятница</span><span>7:30 — 21:00</span></li>
+        <li><span>Суббота</span><span>9:00 — 22:00</span></li>
+        <li><span>Воскресенье</span><span>9:00 — 20:00</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <form id="f">
+        <div><label for="o-drink">Напиток</label><select id="o-drink"></select></div>
+        <div><label for="o-size">Объём</label><select id="o-size"><option>Маленький</option><option selected>Средний</option><option>Большой</option></select></div>
+        <div><label for="o-time">Во сколько заберёте</label><input id="o-time" type="time" value="08:30" required></div>
+        <div><label for="o-name">Имя</label><input id="o-name" required></div>
+        <button class="btn" type="submit">Отправить заказ</button>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <span class="logo">Двина</span>
+    <span>Демо-проект для портфолио. Фото: Unsplash.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const menu = {
+    'Кофе': [
+      ['espresso', 'Эспрессо', 'Двойной, 40 мл', 4.5],
+      ['cappuccino', 'Капучино', '250 / 350 мл', 6.5],
+      ['latte', 'Латте', '350 мл', 7],
+      ['raf', 'Раф ванильный', 'Сливки и ваниль, 350 мл', 8]
+    ],
+    'Альтернатива': [
+      ['v60', 'Воронка V60', 'Сорт дня, 300 мл', 8],
+      ['coldbrew', 'Колд брю', 'Настаиваем 16 часов', 7.5],
+      ['chemex', 'Кемекс на двоих', '600 мл', 13]
+    ],
+    'Десерты': [
+      ['croissant', 'Круассан', 'Сливочный, печём утром', 5.5],
+      ['cheesecake', 'Чизкейк', 'Кусочек с ягодами', 8],
+      ['carrotcake', 'Морковный торт', 'С крем-чизом и орехами', 7.5]
+    ]
+  };
+  const fmt = p => p.toFixed(2).replace('.', ',');
+  const tabs = document.getElementById('tabs'), grid = document.getElementById('grid');
+  const show = k => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
+    grid.innerHTML = menu[k].map(([img, n, d, p]) => `
+      <article class="dish"><div class="im"><img src="img/${img}.jpg" alt="${n}" loading="lazy"></div>
+      <div class="b"><h3>${n}</h3><small>${d}</small><span class="pr">${fmt(p)} BYN</span></div></article>`).join('');
+  };
+  tabs.innerHTML = Object.keys(menu).map(k => `<button role="tab" data-k="${k}" id="tab-${k}">${k}</button>`).join('');
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
+  show('Кофе');
+
+  const packs = [
+    ['beans-bag', 'Эфиопия Иргачефф', 'Светлая обжарка', ['жасмин', 'бергамот', 'чай'], 28],
+    ['beans-roast', 'Колумбия Уила', 'Средняя обжарка', ['вишня', 'какао', 'карамель'], 25],
+    ['beans-sack', 'Смесь «Двина»', 'Для молочных напитков', ['шоколад', 'орех', 'сладость'], 22]
+  ];
+  document.getElementById('packs').innerHTML = packs.map(([img, n, t, notes, p]) => `
+    <article class="pack">
+      <img src="img/${img}.jpg" alt="Обжаренные кофейные зёрна" loading="lazy">
+      <span class="tag">${t}</span>
+      <div class="b"><h3>${n}</h3>
+        <div class="notes">${notes.map(x => `<span>${x}</span>`).join('')}</div>
+        <div class="row"><span class="pr">${p} BYN</span><a class="btn" style="background:var(--y);color:var(--k);border-color:var(--y)" href="#order">Отложить</a></div>
+      </div>
+    </article>`).join('');
+
+  const sel = document.getElementById('o-drink');
+  sel.innerHTML = [...menu['Кофе'], ...menu['Альтернатива']].map(r => `<option>${r[1]}</option>`).join('');
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = document.getElementById('ok');
+    ok.textContent = `Это демо-форма: заказ «${sel.value}» на ${document.getElementById('o-time').value} никуда не отправлен.`;
+    ok.style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
