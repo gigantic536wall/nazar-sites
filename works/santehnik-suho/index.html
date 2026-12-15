@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сантехник Сухо</title>
+<meta name="claude:search" content="Демо-сайт сантехнических услуг: фото мастера за работой, услуги с фотографиями и ценами, калькулятор стоимости, команда мастеров, этапы работы и форма заявки. Синий дизайн с оранжевыми акцентами. Пример лендинга услуг для портфолио.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bl:#0b5cff;--bd:#0841b8;--nv:#0b1a33;--o:#ff7a1a;--w:#fff;--s:#f1f5ff;--mut:#55627a;--line:#dde5f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--w);color:var(--nv);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.4vw,70px)}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(52px,7vw,110px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:14px;background:var(--o);color:var(--nv);font:700 17px Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,122,26,.35)}
+.btn.w{background:rgba(255,255,255,.12);color:var(--w);border:2px solid rgba(255,255,255,.6)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+
+.demo{background:var(--nv);color:#b7c4dd;text-align:center;font-size:14px;padding:8px 16px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;text-decoration:none;color:var(--bl)}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--bl)}
+nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--bl);color:var(--w);min-height:min(84vh,740px)}
+.hero .txt{padding:clamp(40px,6vw,96px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);opacity:.95}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;max-width:560px}
+.badges div{border-left:3px solid var(--o);padding-left:14px}
+.badges b{display:block;font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+.badges span{font-size:14px;opacity:.85}
+.hero .ph{position:relative;min-height:380px}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ph .chip{position:absolute;right:20px;bottom:20px;background:var(--w);color:var(--nv);border-radius:16px;padding:14px 18px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero .ph .chip i{width:12px;height:12px;border-radius:50%;background:#20c35a;box-shadow:0 0 0 5px rgba(32,195,90,.2)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .ph{min-height:62vw}}
+
+.svc{background:var(--s)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px;margin-top:32px}
+.c{background:var(--w);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.c:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(11,26,51,.12)}
+.c img{width:100%;aspect-ratio:7/5;object-fit:cover}
+.c .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c p{color:var(--mut);margin:0}
+.c .pr{margin-top:auto;padding-top:12px;font-weight:800;font-size:21px;color:var(--bl)}
+
+.calc .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.calc .in{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:10px;margin-top:20px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 16px;border:2px solid var(--line);border-radius:16px;transition:border-color .2s,background .2s}
+.r.on{border-color:var(--bl);background:var(--s)}
+.r span small{display:block;color:var(--mut);font-size:14px}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:44px;height:44px;border-radius:12px;border:0;background:var(--nv);color:var(--w);font:700 20px Rubik,sans-serif;cursor:pointer}
+.q output{min-width:24px;text-align:center;font-weight:700}
+.r .sum{font-weight:700;min-width:72px;text-align:right}
+@media(max-width:480px){.r{grid-template-columns:minmax(0,1fr) auto}.r .sum{grid-column:1/-1;text-align:left}}
+.total{position:sticky;top:96px;background:var(--nv);color:var(--w);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.total .big{font-size:clamp(40px,5vw,60px);font-weight:800;color:var(--o);line-height:1;margin:6px 0 10px}
+.total p{opacity:.85;font-size:15px}
+.total label{display:flex;gap:10px;align-items:center;margin:14px 0;cursor:pointer}
+.total input[type=checkbox]{width:22px;height:22px;accent-color:var(--o)}
+
+.team{background:var(--nv);color:var(--w)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:32px}
+.pp{background:#13264a;border-radius:24px;overflow:hidden}
+.pp img{width:100%;aspect-ratio:6/7;object-fit:cover}
+.pp .b{padding:18px 22px 22px}
+.pp h3{margin:0 0 4px;font-size:21px}
+.pp p{margin:0;color:#b7c4dd}
+.pp .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pp .tags span{background:rgba(255,122,26,.15);color:#ffb27a;border-radius:999px;padding:3px 10px;font-size:13px}
+.team .note{color:#8fa0bf;font-size:14px;margin-top:18px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:32px}
+.st{background:var(--s);border-radius:22px;padding:26px}
+.st b{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--bl);color:var(--w);font-size:22px;margin-bottom:16px}
+.st p{color:var(--mut);margin:0}
+
+.form{background:var(--bl);color:var(--w)}
+.form .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:860px){.form .in{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px;background:var(--w);color:var(--nv);border-radius:24px;padding:clamp(22px,3vw,40px)}
+label{font-weight:500;font-size:14px;display:block;margin-bottom:6px}
+input,select{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--line);padding:0 14px;font:16px Rubik,sans-serif;color:var(--nv);background:#fff}
+.ok{display:none;font-weight:700;color:var(--bl);margin:0}
+.areas{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.areas span{background:var(--bd);border-radius:999px;padding:6px 14px;font-size:14px}
+
+footer{background:var(--nv);color:#8fa0bf;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--w);font-size:19px}
+</style>
+</head>
+<body>
+<div class="demo">Демо-сайт для портфолио: компания вымышленная, цены условные.</div>
+<nav aria-label="Главное меню">
+  <div class="in">
+    <a class="logo" href="#top"><svg width="24" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1C8 9 2 15 2 20a11 11 0 0022 0c0-5-6-11-11-19z" fill="#0b5cff"/><path d="M8 20a5 5 0 005 5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Сухо</a>
+    <ul>
+      <li><a href="#svc">Услуги и цены</a></li>
+      <li><a href="#calc">Калькулятор</a></li>
+      <li><a href="#team">Мастера</a></li>
+      <li><a href="#how">Как работаем</a></li>
+    </ul>
+    <a class="btn" href="#form">Вызвать мастера</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="txt">
+    <h1>Сантехник приедет за час</h1>
+    <p class="lead">Течёт кран, засор или нужно поставить бойлер? Мастер приедет с инструментами и запчастями, назовёт цену до начала работ и уберёт за собой.</p>
+    <div class="acts">
+      <a class="btn" href="#form">Вызвать мастера</a>
+      <a class="btn w" href="#calc">Посчитать стоимость</a>
+    </div>
+    <div class="badges">
+      <div><b>60 мин</b><span>приезд по городу</span></div>
+      <div><b>1 год</b><span>гарантия на работы</span></div>
+      <div><b>0 BYN</b><span>выезд при заказе</span></div>
+    </div>
+  </div>
+  <div class="ph">
+    <img src="img/hero.jpg" alt="Мастер ремонтирует трубы под раковиной">
+    <div class="chip"><i></i>Мастера свободны сегодня</div>
+  </div>
+</header>
+
+<section class="svc band" id="svc">
+  <div class="in">
+    <h2>Услуги и цены</h2>
+    <p>Цены «от»: точную сумму мастер называет на месте, до начала работы. Не согласны — не платите даже за выезд.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="calc band" id="calc">
+  <div class="in">
+    <div>
+      <h2>Посчитайте заранее</h2>
+      <p>Отметьте, что нужно сделать и сколько. Итог справа ориентировочный.</p>
+      <div class="rows" id="rows"></div>
+    </div>
+    <aside class="total" aria-live="polite">
+      <p>Примерная стоимость</p>
+      <div class="big" id="tot">0 BYN</div>
+      <label><input type="checkbox" id="urgent"> Срочно, ночью или в выходной (+30%)</label>
+      <p id="tline">Выберите хотя бы одну работу.</p>
+      <a class="btn" href="#form">Вызвать мастера</a>
+    </aside>
+  </div>
+</section>
+
+<section class="team band" id="team">
+  <div class="in">
+    <h2>Наши мастера</h2>
+    <p>Каждый работает в своей специализации, поэтому к вам приедет тот, кто делает именно такие работы каждый день.</p>
+    <div class="people" id="people"></div>
+    <p class="note">Фото и имена — примерные, для демонстрации.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="in">
+    <h2>Как мы работаем</h2>
+    <div class="steps">
+      <div class="st"><b>1</b><h3>Заявка</h3><p>Оставляете заявку на сайте. Перезваниваем за 5 минут и уточняем задачу.</p></div>
+      <div class="st"><b>2</b><h3>Приезд</h3><p>Мастер приезжает в оговорённое время с запчастями и инструментом.</p></div>
+      <div class="st"><b>3</b><h3>Цена</h3><p>Осматривает и называет точную цену. Без вашего согласия не начинает.</p></div>
+      <div class="st"><b>4</b><h3>Гарантия</h3><p>Делает, проверяет, убирает. Вы получаете чек и гарантию на год.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="form band" id="form">
+  <div class="in">
+    <div>
+      <h2>Вызвать мастера</h2>
+      <p>Работаем каждый день с 7:00 до 23:00, аварийные вызовы принимаем круглосуточно.</p>
+      <div class="areas"><span>Все районы города</span><span>Пригород до 15 км</span><span>Срочный выезд</span></div>
+    </div>
+    <form id="f">
+      <div><label for="f-task">Что случилось</label><select id="f-task"></select></div>
+      <div><label for="f-name">Имя</label><input id="f-name" required></div>
+      <div><label for="f-phone">Ваш телефон</label><input id="f-phone" type="tel" required></div>
+      <button class="btn" type="submit">Жду мастера</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <span class="logo">Сухо</span>
+    <span>Демо-проект для портфолио. Фото: Unsplash.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const svc = [
+    ['s-tap', 'Замена смесителя', 'Снимем старый, поставим ваш или подберём новый.', 40],
+    ['s-drain', 'Устранение засора', 'Раковина, ванна, унитаз или канализационный стояк.', 35],
+    ['s-wc', 'Установка унитаза', 'Напольного или подвесного с инсталляцией.', 70],
+    ['s-boiler', 'Подключение бойлера', 'Монтаж на стену, подключение к воде, проверка.', 90],
+    ['s-bath', 'Ванна и душевая', 'Сборка, подключение, герметизация швов.', 120],
+    ['s-pipes', 'Замена труб', 'Разводка воды и канализации в квартире или доме.', 150]
+  ];
+  document.getElementById('grid').innerHTML = svc.map(([img, h, p, pr]) =>
+    `<article class="c"><img src="img/${img}.jpg" alt="${h}" loading="lazy"><div class="b"><h3>${h}</h3><p>${p}</p><span class="pr">от ${pr} BYN</span></div></article>`).join('');
+
+  const q = svc.map(() => 0);
+  const rows = document.getElementById('rows');
+  rows.innerHTML = svc.map(([, h, , pr], i) => `
+    <div class="r" id="r${i}">
+      <span>${h}<small>от ${pr} BYN за шт.</small></span>
+      <div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="Меньше: ${h}">−</button><output id="q${i}">0</output><button type="button" data-i="${i}" data-d="1" aria-label="Больше: ${h}">+</button></div>
+      <span class="sum" id="s${i}">—</span>
+    </div>`).join('');
+  const urgent = document.getElementById('urgent');
+  const draw = () => {
+    let t = 0, n = 0;
+    svc.forEach(([, , , pr], i) => {
+      const s = pr * q[i]; t += s; n += q[i];
+      document.getElementById('q' + i).textContent = q[i];
+      document.getElementById('s' + i).textContent = q[i] ? s + ' BYN' : '—';
+      document.getElementById('r' + i).classList.toggle('on', q[i] > 0);
+    });
+    if (urgent.checked) t = Math.round(t * 1.3);
+    document.getElementById('tot').textContent = (t ? 'от ' : '') + t + ' BYN';
+    document.getElementById('tline').textContent = n ? `Работ: ${n}. Выезд мастера бесплатный.` : 'Выберите хотя бы одну работу.';
+  };
+  rows.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i; q[i] = Math.max(0, Math.min(9, q[i] + +b.dataset.d)); draw();
+  });
+  urgent.addEventListener('change', draw);
+  q[0] = 1; q[1] = 1; draw();
+
+  const team = [
+    ['m1', 'Виктор', 'Отопление и бойлеры', ['котлы', 'бойлеры', 'радиаторы']],
+    ['m2', 'Андрей', 'Сантехника под ключ', ['ванные', 'душевые', 'инсталляции']],
+    ['m3', 'Павел', 'Срочные вызовы', ['засоры', 'протечки', 'смесители']]
+  ];
+  document.getElementById('people').innerHTML = team.map(([img, n, r, tags]) =>
+    `<article class="pp"><img src="img/${img}.jpg" alt="Мастер ${n}" loading="lazy"><div class="b"><h3>${n}</h3><p>${r}</p><div class="tags">${tags.map(t => `<span>${t}</span>`).join('')}</div></div></article>`).join('');
+
+  document.getElementById('f-task').innerHTML = [...svc.map(s => s[1]), 'Протечка, нужна срочная помощь', 'Другое'].map(s => `<option>${s}</option>`).join('');
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = document.getElementById('ok');
+    ok.textContent = 'Это демо-форма: заявка никуда не отправлена.';
+    ok.style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
