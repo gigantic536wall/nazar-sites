@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Назар — сайты для бизнеса</title>
+<meta name="claude:search" content="Сайт-портфолио веб-разработчика Назара из Беларуси: интерактивный первый экран с точками, реагирующими на курсор, горизонтальная лента работ, услуги с ценами до 170 BYN, этапы работы, вопросы и ответы и форма заявки в WhatsApp или Telegram. Тёмный дизайн с оранжево-красным акцентом и анимациями при прокрутке. Портфолио фрилансера, личный сайт разработчика.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;500;700;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0e;--bg2:#151515;--card:#1b1b1b;--ink:#f3f0ea;--mut:#9b968d;--line:#2b2b2b;--acc:#ff4d1f;--paper:#f3f0ea;--dark:#121212}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Geologica,Onest,sans-serif;line-height:1.02;margin:0 0 .5em;font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(38px,6vw,84px)}
+h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(72px,10vw,160px);padding-inline:max(5vw,16px)}
+.in{max-width:1320px;margin:0 auto}
+.mut{color:var(--mut)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--acc);color:#120806;font:700 17px Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(243,240,234,.35)}
+.btn.o:hover{background:var(--ink);color:var(--bg)}
+.btn svg{width:18px;height:18px}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:70;border-radius:50%;display:none}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--acc)}
+.ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid rgba(243,240,234,.5);display:none;place-items:center;font:700 13px Onest,sans-serif;color:#120806;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.ring.open{width:96px;height:96px;margin:-48px 0 0 -48px;font-size:14px;background:var(--acc);border-color:var(--acc)}
+@media(pointer:fine){.cur{display:block}.ring{display:grid}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:16px max(5vw,16px);transition:background .3s,padding .3s}
+nav.s{background:rgba(14,14,14,.82);backdrop-filter:blur(12px);padding-block:10px;border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:30px}
+.logo{font:800 22px Geologica,sans-serif;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--acc);display:block}
+nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mut);font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:46px;padding:0 22px;font-size:16px}
+@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-top:120px;overflow:hidden}
+#dots{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;width:100%;pointer-events:none}
+.hero .in a,.hero .in button{pointer-events:auto}
+.hi{font:500 clamp(18px,1.8vw,22px) Onest,sans-serif;color:var(--mut);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.hi b{color:var(--ink);font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 0 rgba(47,211,107,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(47,211,107,0)}100%{box-shadow:0 0 0 0 rgba(47,211,107,0)}}
+.hero h1{font-size:clamp(48px,10.5vw,170px);line-height:.92;letter-spacing:-.045em;margin:0}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:inline-block}
+.hero .low{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:clamp(28px,4vw,56px)}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);color:#cfcac1;max-width:520px;margin:0 0 26px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.chips span{border:1px solid var(--line);background:rgba(14,14,14,.6);backdrop-filter:blur(6px);border-radius:999px;padding:10px 18px;font-weight:500;white-space:nowrap}
+.chips b{color:var(--acc)}
+.badge{position:absolute;right:max(5vw,16px);top:130px;width:136px;height:136px}
+.badge svg{width:100%;height:100%;animation:spin 14s linear infinite}
+.badge i{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:var(--acc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero .low{grid-template-columns:minmax(0,1fr)}.chips{justify-content:flex-start}.badge{display:none}}
+
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg)}
+.marq .t{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marq span{font:700 clamp(24px,3.4vw,44px) Geologica,sans-serif;letter-spacing:-.02em;padding-right:44px;display:flex;align-items:center;gap:44px;white-space:nowrap}
+.marq span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.works{padding-inline:0;overflow:hidden}
+.works .top{padding-inline:max(5vw,16px)}
+.works .top .in{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.works .top p{margin:0}
+.pin{padding-top:clamp(28px,4vw,56px)}
+.track{display:flex;gap:clamp(16px,2vw,28px);padding-inline:max(5vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.track.h{overflow:visible;width:max-content}
+.wk{flex:0 0 min(78vw,820px,calc((100vh - 270px) * 1.6));scroll-snap-align:start;text-decoration:none;display:block}
+.wk .im{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/10;background:var(--card)}
+.wk img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.wk:hover img{transform:scale(1.06)}
+.wk .n{position:absolute;top:18px;left:18px;background:rgba(14,14,14,.75);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.wk .meta{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:20px 6px 0}
+.wk h3{font-size:clamp(22px,2.4vw,32px);margin:0 0 4px}
+.wk p{margin:0;color:var(--mut);font-size:16px}
+.wk .go{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s}
+.wk:hover .go{background:var(--acc);border-color:var(--acc);transform:rotate(-45deg)}
+.wk .go svg{width:20px;height:20px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tags span{font-size:13px;color:#cfcac1;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.gnav{display:flex;gap:10px;padding:18px max(5vw,16px) 0}
+.gnav button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.gnav.off{display:none}
+.wnote{padding:20px max(5vw,16px) 0;font-size:14px}
+.feat{margin-top:clamp(32px,4vw,56px);display:flex;align-items:center;gap:24px;justify-content:space-between;text-decoration:none;background:var(--acc);color:#120806;border-radius:28px;padding:clamp(22px,3vw,36px) clamp(22px,3vw,40px);transition:background .3s}
+.feat:hover{background:var(--ink)}
+.feat b{display:block;font:800 clamp(24px,3vw,40px)/1.1 Geologica,sans-serif;letter-spacing:-.025em;margin-bottom:8px}
+.feat>span>span{display:block;max-width:60ch;font-size:16px}
+.feat .go{flex:none;width:64px;height:64px;border-radius:50%;background:#120806;color:var(--ink);display:grid;place-items:center;transition:transform .3s}
+.feat:hover .go{transform:rotate(-45deg)}
+.feat .go svg{width:22px;height:22px}
+@media(max-width:560px){.feat .go{display:none}}
+
+.about{background:var(--bg2)}
+.big{font:700 clamp(28px,4.2vw,58px)/1.12 Geologica,sans-serif;letter-spacing:-.025em;max-width:none;margin:0}
+.big .w{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,96px);border-top:1px solid var(--line)}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{padding:28px 24px 0 0;border-right:1px solid var(--line);margin-right:24px}
+.st:last-child{border-right:0}
+@media(max-width:860px){.st:nth-child(2n){border-right:0}}
+.st b{display:block;font:800 clamp(48px,6vw,88px)/1 Geologica,sans-serif;letter-spacing:-.04em}
+.st b small{font-size:.4em;color:var(--acc);margin-left:4px;letter-spacing:0}
+.st p{color:var(--mut);margin:10px 0 0;font-size:16px}
+.cup{margin-top:clamp(40px,5vw,72px);display:flex;gap:20px;align-items:center;background:var(--card);border-radius:24px;padding:24px 28px;border:1px solid var(--line)}
+.cup svg{flex:none;width:56px;height:56px}
+.cup p{margin:0}
+
+.svc{background:var(--paper);color:var(--dark)}
+.svc .mut{color:#6a655d}
+.svc .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.svc .head p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;perspective:1200px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.pc{background:#fff;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;transform-style:preserve-3d;transition:box-shadow .4s;border:1px solid #e4dfd6}
+.pc:hover{box-shadow:0 30px 60px rgba(18,18,18,.14)}
+.pc.hot{background:var(--dark);color:var(--ink);border-color:var(--dark)}
+.pc .lab{align-self:flex-start;background:var(--acc);color:#120806;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.pc h3{margin:0;font-size:24px}
+.pc .pr{font:800 clamp(38px,3.4vw,52px)/1 Geologica,sans-serif;letter-spacing:-.04em}
+.pc .pr small{font-size:.38em;font-weight:500;letter-spacing:0;margin-right:6px}
+.pc .days{font-weight:500;color:#6a655d}
+.pc.hot .days,.pc.hot li{color:#cfcac1}
+.pc ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px}
+.pc li{display:flex;gap:10px;font-size:16px;color:#3b3833}
+.pc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:9px}
+.pc .btn{margin-top:auto;background:var(--dark);color:var(--ink)}
+.pc.hot .btn{background:var(--acc);color:#120806}
+.pc .btn:hover{background:var(--acc);color:#120806}
+.svc .note{margin-top:22px;font-size:15px}
+
+.why .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,56px)}
+@media(max-width:1000px){.why .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.why .grid{grid-template-columns:minmax(0,1fr)}}
+.wy{border:1px solid var(--line);border-radius:26px;padding:28px;background:var(--bg2);transition:border-color .3s,translate .3s}
+.wy:hover{border-color:var(--acc);translate:0 -6px}
+.wy svg{width:44px;height:44px;margin-bottom:22px}
+.wy p{color:var(--mut);margin:0;font-size:16px}
+
+.proc{background:var(--bg2)}
+.line{position:relative;margin-top:clamp(40px,5vw,72px)}
+.rail{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.rail i{position:absolute;inset:0;background:var(--acc);transform-origin:0 50%;transform:scaleX(1)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
+.sp b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);font:700 20px Geologica,sans-serif;margin-bottom:22px}
+.sp h3{font-size:21px}
+.sp p{color:var(--mut);font-size:16px;margin:0}
+@media(max-width:900px){.rail{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.rail i{transform-origin:50% 0}.steps{grid-template-columns:minmax(0,1fr);gap:34px}.sp{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 20px}.sp b{grid-row:span 2;margin:0}.sp h3{margin:12px 0 4px}}
+
+.faq .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,96px)}
+@media(max-width:900px){.faq .in{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:700 clamp(19px,1.7vw,23px)/1.3 Geologica,sans-serif;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);position:relative;transition:transform .3s,background .3s,border-color .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i{transform:rotate(45deg);background:var(--acc);border-color:var(--acc)}
+details p{color:#cfcac1;padding-bottom:24px;margin:0}
+
+.contact{background:var(--acc);color:#120806;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(46px,9vw,150px);line-height:.92;letter-spacing:-.05em;margin-bottom:clamp(36px,5vw,72px)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:900px){.contact .grid{grid-template-columns:minmax(0,1fr)}}
+.ways{display:grid;gap:12px}
+.way{display:flex;align-items:center;gap:18px;background:#120806;color:var(--ink);border-radius:22px;padding:18px 22px;text-decoration:none;transition:translate .3s}
+.way:hover{translate:8px 0}
+.way .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--acc)}
+.way .ic svg{width:24px;height:24px}
+.way b{display:block;font:700 20px Geologica,sans-serif}
+.way span{color:#b9b3a9;font-size:15px}
+.way .arr{margin-left:auto;font-size:22px}
+.copy{margin-top:6px;background:transparent;border:1.5px solid #120806;color:#120806;border-radius:999px;min-height:48px;padding:0 22px;font:700 15px Onest,sans-serif;cursor:pointer}
+form{background:#120806;color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+form h3{margin:0}
+label{display:block;font-size:14px;font-weight:500;color:#b9b3a9;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;border-radius:14px;border:1px solid #3a2a24;background:#1d1210;color:var(--ink);padding:12px 14px;font:16px Onest,sans-serif}
+textarea{min-height:110px;resize:vertical}
+.fa{display:flex;gap:10px;flex-wrap:wrap}
+.fa .btn{flex:1 1 200px}
+.msg{font-size:14px;color:#b9b3a9;margin:0;min-height:1.4em}
+
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(prefers-reduced-motion:reduce){.marq .t,.badge svg,.dot{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="cur" id="cur"></div><div class="ring" id="ring"></div>
+
+<nav id="nav" aria-label="Главное меню">
+  <div class="in">
+    <a class="logo" href="#top"><i></i>Назар</a>
+    <ul>
+      <li><a href="#works">Работы</a></li>
+      <li><a href="demo.html">Возможности</a></li>
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#svc">Цены</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+    </ul>
+    <a class="btn mag" href="#contact">Обсудить сайт</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 136 136"><defs><path id="c" d="M68,68 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text font-family="Onest" font-weight="700" font-size="13.5" letter-spacing="3.2" fill="#f3f0ea"><textPath href="#c">БЕРУ ЗАКАЗЫ · БЕРУ ЗАКАЗЫ · </textPath></text></svg>
+    <i></i>
+  </div>
+  <div class="in">
+    <p class="hi"><span class="dot"></span><span>Привет, я <b>Назар</b>. Делаю сайты по всей Беларуси</span></p>
+    <h1><span class="ln"><span>Быстрые</span></span><span class="ln"><span>и красивые</span></span><span class="ln"><span>сайты</span></span></h1>
+    <div class="low">
+      <div>
+        <p class="lead">Для кафе, салонов, мастеров и любого малого бизнеса. Сделаю за несколько дней, адаптирую под телефон и помогу выложить в интернет.</p>
+        <div class="acts">
+          <a class="btn mag" href="#contact">Обсудить мой сайт</a>
+          <a class="btn o mag" href="#works">Смотреть работы</a>
+        </div>
+      </div>
+      <div class="chips"><span>от <b>30 BYN</b></span><span>от <b>3 дней</b></span><span>по всей <b>Беларуси</b></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true">
+  <div class="t"><span>Лендинги</span><span>Сайты-визитки</span><span>Меню для кафе</span><span>Онлайн-запись</span><span>Прайс-листы</span><span>Под телефон</span><span>Лендинги</span><span>Сайты-визитки</span><span>Меню для кафе</span><span>Онлайн-запись</span><span>Прайс-листы</span><span>Под телефон</span></div>
+</div>
+
+<section class="works band" id="works">
+  <div class="top"><div class="in">
+    <h2>Работы</h2>
+    <p class="mut">Пять сайтов для разных видов бизнеса. Нажмите на любой, чтобы открыть его целиком.</p>
+  </div></div>
+  <div class="pin" id="pin"><div class="track" id="track"></div></div>
+  <div class="gnav" id="gnav"><button type="button" id="prev" aria-label="Предыдущая работа">←</button><button type="button" id="next" aria-label="Следующая работа">→</button></div>
+  <p class="wnote mut">Это демо-проекты: бизнесы вымышленные, их сделал я, чтобы показать, как может выглядеть ваш сайт.</p>
+  <div class="top"><div class="in">
+    <a class="feat" href="demo.html">
+      <span><b>Что ещё можно добавить на сайт</b><span>Маршрут и расчёт доставки на карте, онлайн-запись, корзина, QR-код, квиз. Всё работает, можно попробовать.</span></span>
+      <span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div></div>
+</section>
+
+<section class="about band" id="about">
+  <div class="in">
+    <p class="big" id="bigtext">Я учусь на 4 курсе по специальности программиста и побеждал на областных олимпиадах по программированию. Раньше делал сайты для учёбы и своих проектов, а теперь делаю их для бизнеса. Я только начинаю, поэтому цены низкие, а времени на ваш проект у меня много.</p>
+    <div class="stats">
+      <div class="st"><b data-n="4">4<small>курс</small></b><p>учусь на программиста</p></div>
+      <div class="st"><b data-n="5">5</b><p>готовых сайтов в портфолио</p></div>
+      <div class="st"><b data-n="3">3<small>дня</small></b><p>самый быстрый срок</p></div>
+      <div class="st"><b data-n="170">170<small>BYN</small></b><p>самый дорогой тариф</p></div>
+    </div>
+    <div class="cup">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 8h24v12a12 12 0 01-24 0z" fill="#ff4d1f"/><path d="M16 12H8v4a8 8 0 008 8M40 12h8v4a8 8 0 01-8 8" stroke="#ff4d1f" stroke-width="3" fill="none"/><rect x="25" y="31" width="6" height="9" fill="#ff4d1f"/><rect x="17" y="40" width="22" height="6" rx="2" fill="#f3f0ea"/></svg>
+      <p><b>Победитель областных олимпиад по программированию.</b> <span class="mut">Умею не только сделать красиво, но и разобраться, если что-то сложное нужно сделать в коде.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="svc band" id="svc">
+  <div class="in">
+    <div class="head">
+      <h2>Услуги и цены</h2>
+      <p class="mut">Цены в белорусских рублях. Точную сумму назову после короткого обсуждения, и она уже не изменится.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="note mut">Домен и хостинг оплачиваются отдельно. Подскажу недорогие или бесплатные варианты и всё настрою сам.</p>
+  </div>
+</section>
+
+<section class="why band" aria-labelledby="why-h">
+  <div class="in">
+    <h2 id="why-h">Почему со мной удобно</h2>
+    <div class="grid">
+      <div class="wy"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="24" r="16" stroke="#ff4d1f" stroke-width="3" fill="none"/><path d="M22 14v10l7 5" stroke="#f3f0ea" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 4h10" stroke="#ff4d1f" stroke-width="3" stroke-linecap="round"/></svg><h3>Быстро</h3><p>Сейчас у меня много свободного времени, поэтому сайт будет готов за 3–8 дней, а не за месяц.</p></div>
+      <div class="wy"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="12" width="32" height="22" rx="5" stroke="#ff4d1f" stroke-width="3" fill="none"/><circle cx="22" cy="23" r="5" fill="#f3f0ea"/></svg><h3>Недорого</h3><p>Я начинаю работать с клиентами, поэтому любой сайт из прайса стоит не больше 170 BYN.</p></div>
+      <div class="wy"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="13" y="4" width="18" height="36" rx="4" stroke="#ff4d1f" stroke-width="3" fill="none"/><path d="M19 34h6" stroke="#f3f0ea" stroke-width="3" stroke-linecap="round"/></svg><h3>Под телефон</h3><p>Большинство клиентов откроют ваш сайт с телефона. Каждый сайт проверяю на маленьком экране.</p></div>
+      <div class="wy"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" stroke="#ff4d1f" stroke-width="3" fill="none"/><path d="M6 22h32M22 6c6 5 6 27 0 32M22 6c-6 5-6 27 0 32" stroke="#f3f0ea" stroke-width="2.5" fill="none"/></svg><h3>Запуск под ключ</h3><p>Помогу купить домен, выложу сайт в интернет и объясню, как менять цены и тексты.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proc band" id="proc">
+  <div class="in">
+    <h2>Как мы работаем</h2>
+    <div class="line">
+      <div class="rail"><i id="rail"></i></div>
+      <div class="steps">
+        <div class="sp"><b>1</b><h3>Заявка</h3><p>Пишете мне в Telegram, Viber или WhatsApp, что за бизнес и какой сайт нужен.</p></div>
+        <div class="sp"><b>2</b><h3>Обсуждение</h3><p>Созваниваемся или переписываемся, я называю цену и срок.</p></div>
+        <div class="sp"><b>3</b><h3>Дизайн</h3><p>Показываю, как будет выглядеть сайт. Вносим правки до того, как я начну писать код.</p></div>
+        <div class="sp"><b>4</b><h3>Разработка</h3><p>Делаю сайт и присылаю ссылку, чтобы вы посмотрели его на своём телефоне.</p></div>
+        <div class="sp"><b>5</b><h3>Запуск</h3><p>Выкладываю сайт в интернет на ваш адрес. Мелкие правки после запуска делаю бесплатно.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="in">
+    <div>
+      <h2>Вопросы</h2>
+      <p class="mut">Не нашли ответ? Напишите мне, отвечу в тот же день.</p>
+    </div>
+    <div>
+      <details><summary>Что нужно от меня для сайта?<i></i></summary><p>Название, чем вы занимаетесь, список услуг или меню с ценами, контакты и фото, если есть. Если фото нет, подберу качественные бесплатные снимки.</p></details>
+      <details><summary>Как проходит оплата?<i></i></summary><p>Цену и порядок оплаты обговариваем до начала работы. Можно платить частями: часть перед стартом, остальное, когда сайт готов и вам нравится.</p></details>
+      <details><summary>Вы работаете не только в Витебске?<i></i></summary><p>Да, по всей Беларуси. Всё обсуждаем в мессенджерах или по телефону, встречаться лично не обязательно.</p></details>
+      <details><summary>Можно ли потом менять цены и тексты?<i></i></summary><p>Да. Мелкие правки после запуска сделаю бесплатно, а если хотите менять сами, объясню, как это сделать.</p></details>
+      <details><summary>Почему так дёшево?<i></i></summary><p>Я только начинаю работать с клиентами и собираю портфолио. Качество от этого не страдает: посмотрите работы выше.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="in">
+    <h2>Давайте сделаем ваш сайт</h2>
+    <div class="grid">
+      <div class="ways">
+        <a class="way" href="https://t.me/gigantic536wall"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z" fill="#120806"/></svg></span><span><b>Telegram</b><span>@gigantic536wall</span></span><span class="arr">→</span></a>
+        <a class="way" href="viber://chat?number=%2B375298417387"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 8 3 8 7.5S17 18 12 18l-4 3v-3.6C5.5 16.3 4 13.8 4 10.5 4 6 7 3 12 3z" fill="#120806"/></svg></span><span><b>Viber</b><span>+375 29 841-73-87</span></span><span class="arr">→</span></a>
+        <a class="way" href="https://wa.me/375298417387"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z" fill="#120806"/></svg></span><span><b>WhatsApp</b><span>+375 29 841-73-87</span></span><span class="arr">→</span></a>
+        <a class="way" href="tel:+375298417387"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 005 5L16 12l5 2v4a3 3 0 01-3 3A16 16 0 013 6a3 3 0 013-3z" fill="#120806"/></svg></span><span><b>Позвонить</b><span>+375 29 841-73-87</span></span><span class="arr">→</span></a>
+        <div><button class="copy" type="button" id="copyTel">Скопировать номер</button> <span class="msg" id="telMsg" role="status"></span></div>
+      </div>
+      <form id="brief">
+        <h3>Расскажите о проекте</h3>
+        <p class="msg" style="margin-top:-8px">Заполните три поля, и сообщение откроется в WhatsApp. Или скопируйте его для Telegram.</p>
+        <div><label for="f-name">Как вас зовут</label><input id="f-name" autocomplete="name"></div>
+        <div><label for="f-type">Какой сайт нужен</label><select id="f-type"></select></div>
+        <div><label for="f-text">Пару слов о бизнесе</label><textarea id="f-text" placeholder="Например: кофейня в Гродно, нужно меню и бронь столиков"></textarea></div>
+        <div class="fa">
+          <a class="btn" id="toWa" href="https://wa.me/375298417387">Отправить в WhatsApp</a>
+          <button class="btn o" type="button" id="toTg">Скопировать для Telegram</button>
+        </div>
+        <p class="msg" id="fMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Назар. Сайты для бизнеса по всей Беларуси.</span>
+    <span>Этот сайт я тоже сделал сам.</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const $ = s => document.querySelector(s);
+
+  /* ---------- content ---------- */
+  const works = [
+    ['kofeinya-dvina', 'Кофейня «Двина»', 'Кофейня с собственной обжаркой', ['меню с фото', 'зерно на вынос', 'предзаказ']],
+    ['kofeinya-polka', 'Книжная кофейня «Полка»', 'Уютное кафе с книгами', ['ламповый стиль', 'афиша вечеров', 'бронь столика']],
+    ['santehnik-suho', 'Сантехник «Сухо»', 'Услуги мастера на дом', ['калькулятор цены', 'мастера', 'заявка']],
+    ['salon-pion', 'Салон красоты «Пион»', 'Салон с пятью направлениями', ['прайс по вкладкам', 'команда', 'запись по времени']],
+    ['manikyur-lak', 'Студия маникюра «Лак»', 'Маникюр и педикюр', ['галерея работ', 'прайс', 'запись']]
+  ];
+  const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('#track').innerHTML = works.map(([s, n, d, tags], i) => `
+    <a class="wk" href="works/${s}/index.html" target="_blank" rel="noopener">
+      <div class="im"><img src="works/${s}/img/hero.jpg" alt="Сайт: ${n}" loading="${i < 2 ? 'eager' : 'lazy'}"><span class="n">${i + 1} из ${works.length}</span></div>
+      <div class="meta"><div><h3>${n}</h3><p>${d}</p><div class="tags">${tags.map(t => `<span>${t}</span>`).join('')}</div></div><span class="go">${arrow}</span></div>
+    </a>`).join('');
+
+  const plans = [
+    ['Правки и доработки', 30, 'от 1 дня', ['исправить или добавить блок', 'обновить цены и тексты', 'адаптировать под телефон'], false],
+    ['Сайт-визитка', 70, '3–4 дня', ['одна страница о вас', 'услуги, контакты, карта', 'кнопки мессенджеров'], false],
+    ['Лендинг', 120, '4–6 дней', ['продающая страница', 'анимации и фото', 'форма заявки'], true],
+    ['Сайт для бизнеса', 170, '6–8 дней', ['меню или прайс по разделам', 'онлайн-запись или бронь', 'галерея, команда, отзывы'], false]
+  ];
+  $('#cards').innerHTML = plans.map(([n, p, d, li, hot]) => `
+    <article class="pc${hot ? ' hot' : ''}">
+      ${hot ? '<span class="lab">Чаще всего берут</span>' : ''}
+      <h3>${n}</h3>
+      <div class="pr"><small>от</small>${p}<small style="margin:0 0 0 6px">BYN</small></div>
+      <span class="days">Срок: ${d}</span>
+      <ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>
+      <a class="btn" href="#contact" data-plan="${n}">Заказать</a>
+    </article>`).join('');
+
+  /* ---------- contact & brief ---------- */
+  const sel = $('#f-type');
+  sel.innerHTML = [...plans.map(p => p[0]), 'Пока не знаю, нужна консультация'].map(x => `<option>${x}</option>`).join('');
+  sel.selectedIndex = 2;
+  const text = () => {
+    const nm = $('#f-name').value.trim(), t = $('#f-text').value.trim();
+    return `Здравствуйте, Назар!${nm ? ' Меня зовут ' + nm + '.' : ''} Хочу заказать: ${sel.value}.${t ? ' ' + t : ''}`;
+  };
+  const upd = () => { $('#toWa').href = 'https://wa.me/375298417387?text=' + encodeURIComponent(text()); };
+  ['input', 'change'].forEach(ev => $('#brief').addEventListener(ev, upd));
+  upd();
+  const copy = async (s, out, ok) => {
+    try { await navigator.clipboard.writeText(s); out.textContent = ok; }
+    catch (e) { out.textContent = 'Не получилось скопировать, выделите текст вручную: ' + s; }
+  };
+  $('#toTg').addEventListener('click', () => copy(text(), $('#fMsg'), 'Скопировано. Вставьте сообщение в Telegram: @gigantic536wall'));
+  $('#copyTel').addEventListener('click', () => copy('+375298417387', $('#telMsg'), 'Номер скопирован'));
+  $('#cards').addEventListener('click', e => {
+    const b = e.target.closest('[data-plan]'); if (!b) return;
+    sel.value = b.dataset.plan; upd();
+  });
+
+  /* ---------- nav & progress ---------- */
+  const nav = $('#nav'), bar = $('#bar');
+  const onScroll = () => {
+    nav.classList.toggle('s', scrollY > 40);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- hero dots ---------- */
+  const cv = $('#dots'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, pts = [], mx = -9999, my = -9999, tx = -9999, ty = -9999, run = true;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = W < 600 ? 24 : 32; pts = [];
+    for (let y = g / 2; y < H; y += g) for (let x = g / 2; x < W; x += g) pts.push([x, y]);
+  };
+  const draw = t => {
+    mx += (tx - mx) * 0.12; my += (ty - my) * 0.12;
+    ctx.clearRect(0, 0, W, H);
+    for (const [x, y] of pts) {
+      const dx = x - mx, dy = y - my, d = Math.hypot(dx, dy) || 1;
+      const f = Math.max(0, 1 - d / 200);
+      const w = Math.sin(x * 0.011 + t * 0.0011) * Math.cos(y * 0.013 + t * 0.0009);
+      const px = x + dx / d * f * 26, py = y + dy / d * f * 26;
+      ctx.fillStyle = f > 0.04 ? `rgba(255,77,31,${0.3 + f * 0.7})` : `rgba(243,240,234,${0.07 + (w + 1) * 0.07})`;
+      ctx.beginPath(); ctx.arc(px, py, 1.1 + f * 2.8 + (w + 1) * 0.45, 0, 6.2832); ctx.fill();
+    }
+    if (run && !reduce) requestAnimationFrame(draw);
+  };
+  const ro = new ResizeObserver(() => { size(); if (reduce) draw(0); });
+  ro.observe(cv);
+  const hero = $('#top');
+  hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', () => { tx = ty = -9999; });
+  const io = new IntersectionObserver(([en]) => { const was = run; run = en.isIntersecting; if (run && !was && !reduce) requestAnimationFrame(draw); });
+  io.observe(hero);
+  size(); requestAnimationFrame(draw);
+
+  /* ---------- cursor & magnetic ---------- */
+  if (fine && !reduce) {
+    const cur = $('#cur'), ring = $('#ring');
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.style.transform = `translate(${x}px,${y}px)`; });
+    const loop = () => { rx += (x - rx) * 0.16; ry += (y - ry) * 0.16; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); };
+    loop();
+    document.addEventListener('pointerover', e => {
+      const wk = e.target.closest('.wk');
+      ring.classList.toggle('open', !!wk); ring.textContent = wk ? 'Открыть' : '';
+    });
+    document.querySelectorAll('.mag').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+    document.querySelectorAll('.pc').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        if (window.gsap) gsap.to(c, { rotateY: px * 12, rotateX: -py * 12, z: 10, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+      });
+      c.addEventListener('pointerleave', () => { if (window.gsap) gsap.to(c, { rotateY: 0, rotateX: 0, z: 0, duration: 0.7, ease: 'power3.out', overwrite: 'auto' }); });
+    });
+  }
+
+  /* ---------- works arrows (when not pinned) ---------- */
+  const track = $('#track');
+  const step = d => { const c = track.querySelector('.wk'); track.scrollBy({ left: d * (c.offsetWidth + 24), behavior: reduce ? 'auto' : 'smooth' }); };
+  $('#prev').addEventListener('click', () => step(-1));
+  $('#next').addEventListener('click', () => step(1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  /* ---------- word split for about ---------- */
+  const big = $('#bigtext');
+  big.innerHTML = big.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+
+  /* ---------- GSAP motion ---------- */
+  if (window.gsap && window.ScrollTrigger && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    let lenis = null;
+    if (window.Lenis) {
+      lenis = new Lenis({ lerp: 0.1 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href'); const el = id.length > 1 && document.querySelector(id);
+      if (!el) return; e.preventDefault();
+      if (lenis) lenis.scrollTo(el, { offset: -70 }); else el.scrollIntoView({ behavior: 'smooth' });
+    }));
+
+    // intro
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    tl.from('.ln>span', { yPercent: 115, rotate: 4, duration: 1.4, stagger: 0.1 })
+      .from('.hi', { y: 20, opacity: 0, duration: 1 }, 0.2)
+      .from('.hero .lead, .hero .acts, .chips span', { y: 30, opacity: 0, duration: 1, stagger: 0.08 }, 0.5)
+      .from('.badge', { scale: 0, rotate: -120, duration: 1.4 }, 0.6)
+      .from('nav', { y: -80, opacity: 0, duration: 1 }, 0.3);
+
+    // hero parallax out
+    gsap.to('.hero .in', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+    // section headings
+    gsap.utils.toArray('section h2').forEach(h => {
+      gsap.from(h, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
+    });
+
+    // works: horizontal pinned scroll on wide screens
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 901px)', () => {
+      track.classList.add('h'); $('#gnav').classList.add('off');
+      const dist = () => track.scrollWidth - innerWidth;
+      const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#pin', start: 'top top+=60', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+      gsap.utils.toArray('.wk .im img').forEach(img => {
+        gsap.fromTo(img, { scale: 1.25, xPercent: -6 }, { scale: 1.05, xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.wk'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
+      });
+      return () => { track.classList.remove('h'); $('#gnav').classList.remove('off'); };
+    });
+    mm.add('(max-width: 900px)', () => {
+      gsap.from('.wk', { y: 60, opacity: 0, duration: 1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '#pin', start: 'top 85%' } });
+    });
+
+    // about: words light up while scrolling
+    gsap.fromTo('#bigtext .w', { opacity: 0.14 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '#bigtext', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+
+    // counters
+    document.querySelectorAll('.st b[data-n]').forEach(b => {
+      const n = +b.dataset.n, small = b.querySelector('small'), o = { v: 0 };
+      const node = b.firstChild;
+      gsap.to(o, { v: n, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 90%' }, onUpdate: () => { node.textContent = Math.round(o.v); } });
+      if (small) gsap.from(small, { opacity: 0, x: -10, duration: 0.8, delay: 0.6, scrollTrigger: { trigger: b, start: 'top 90%' } });
+    });
+    gsap.from('.cup', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.cup', start: 'top 90%' } });
+
+    // price cards fly in
+    gsap.from('.pc', { y: 120, rotateX: -25, opacity: 0, duration: 1.3, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '#cards', start: 'top 85%' } });
+    gsap.from('.wy', { y: 70, opacity: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.why .grid', start: 'top 88%' } });
+
+    // process rail fills with scroll
+    const vertical = matchMedia('(max-width: 900px)').matches;
+    gsap.fromTo('#rail', vertical ? { scaleY: 0, scaleX: 1 } : { scaleX: 0 }, { ...(vertical ? { scaleY: 1 } : { scaleX: 1 }), ease: 'none', scrollTrigger: { trigger: '.line', start: 'top 75%', end: 'bottom 55%', scrub: true } });
+    gsap.from('.sp', { y: 40, opacity: 0, duration: 1, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.line', start: 'top 80%' } });
+
+    gsap.from('details', { y: 30, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.faq', start: 'top 75%' } });
+    gsap.from('.way', { x: -60, opacity: 0, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.ways', start: 'top 85%' } });
+    gsap.from('#brief', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#brief', start: 'top 90%' } });
+
+    addEventListener('load', () => ScrollTrigger.refresh());
+  }
+}
+</script>
+</body>
+</html>

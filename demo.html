@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Возможности сайтов — Назар</title>
+<meta name="claude:search" content="Страница с рабочими примерами функций для сайта малого бизнеса: построение маршрута между двумя адресами на карте с расчётом стоимости доставки, карта точек с отметкой «открыто сейчас», онлайн-запись по дням и времени, корзина заказа, генератор QR-кода и квиз подбора сайта. Тёмный дизайн с оранжевым акцентом, демо-витрина веб-разработчика.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0e;--bg2:#151515;--card:#1b1b1b;--ink:#f3f0ea;--mut:#9b968d;--line:#2b2b2b;--acc:#ff4d1f;--ok:#2fd36b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Geologica,Onest,sans-serif;line-height:1.04;margin:0 0 .45em;font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(34px,5vw,68px)}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mut{color:var(--mut)}
+.in{max-width:1320px;margin:0 auto}
+.band{padding:clamp(64px,8vw,130px) max(5vw,16px)}
+.band:nth-of-type(even){background:var(--bg2)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--acc);color:#120806;font:700 16px Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #3d3d3d}
+.btn.o:hover{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.s{min-height:44px;padding:0 18px;font-size:15px}
+
+nav{position:sticky;top:0;z-index:1000;background:rgba(14,14,14,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:24px}
+.logo{font:800 22px Geologica,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+nav .back{margin-left:auto;color:var(--mut);text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav .back:hover{color:var(--ink)}
+nav .btn{min-height:44px;font-size:15px}
+@media(max-width:600px){nav .back{display:none}nav .btn{margin-left:auto}}
+
+.hero{padding:clamp(56px,8vw,120px) max(5vw,16px) clamp(40px,5vw,72px)}
+.hero h1{font-size:clamp(44px,8.5vw,128px);line-height:.94;letter-spacing:-.045em;margin-bottom:28px}
+.hero h1 span{color:var(--acc)}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:#cfcac1;max-width:640px}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.jump a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;transition:border-color .2s,background .2s}
+.jump a:hover{border-color:var(--acc);background:#1d1411}
+.jump b{color:var(--acc);font-family:Geologica,sans-serif}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px 48px;align-items:end;margin-bottom:clamp(26px,3vw,44px)}
+.head p{margin:0}
+.use{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.use span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:#cfcac1}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+
+.box{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.split{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.side{padding:24px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
+@media(max-width:900px){.side{border-right:0;border-bottom:1px solid var(--line)}}
+.map{min-height:520px;height:100%;background:#1f2321;position:relative}
+@media(max-width:900px){.map{min-height:400px;height:400px}}
+label{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-bottom:6px}
+input,select{width:100%;min-height:50px;border-radius:14px;border:1px solid #333;background:#121212;color:var(--ink);padding:10px 14px;font:16px Onest,sans-serif}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 12px Onest,sans-serif;color:#120806;margin-right:6px;vertical-align:-5px}
+.pa{background:var(--ok)}.pb{background:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 140px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.res div{background:#121212;border-radius:14px;padding:12px}
+.res b{display:block;font:800 24px/1.1 Geologica,sans-serif;letter-spacing:-.02em}
+.res small{color:var(--mut);font-size:13px}
+.res .hl b{color:var(--acc)}
+.tar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.note{font-size:14px;color:var(--mut);margin:0}
+.warn{position:absolute;inset:auto 12px 12px 12px;z-index:500;background:rgba(14,14,14,.92);border:1px solid var(--acc);border-radius:14px;padding:12px 14px;font-size:14px;display:none}
+.warn.on{display:block}
+.status{min-height:1.4em}
+
+/* leaflet tweaks */
+.leaflet-container{font:14px Onest,sans-serif;background:#1f2321}
+.leaflet-control-attribution{font-size:11px}
+.mk{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.4);border:3px solid #fff}
+.mk span{transform:rotate(45deg);font:800 13px Geologica,sans-serif;color:#120806}
+.leaflet-popup-content-wrapper{border-radius:14px}
+
+/* places */
+.plist{display:grid;gap:10px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;background:#121212;border:1.5px solid transparent;border-radius:16px;padding:14px;color:var(--ink);font:15px Onest,sans-serif;cursor:pointer;transition:border-color .2s}
+.pl:hover,.pl.on{border-color:var(--acc)}
+.pl b{font:700 17px Geologica,sans-serif}
+.pl small{color:var(--mut);grid-column:1}
+.st{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st.open{background:rgba(47,211,107,.15);color:var(--ok)}
+.st.closed{background:rgba(255,77,31,.15);color:#ff8a6a}
+
+/* booking */
+.book{padding:24px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}}
+.svcs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #333;background:transparent;color:var(--ink);font:500 15px Onest,sans-serif;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{min-height:64px;border-radius:14px;border:1.5px solid #2e2e2e;background:#121212;color:var(--ink);cursor:pointer;font:500 13px Onest,sans-serif;display:grid;place-items:center;align-content:center;gap:2px;padding:4px}
+.day b{font:700 19px Geologica,sans-serif}
+.day.on{border-color:var(--acc);background:#2a130c}
+.day:disabled{opacity:.3;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:480px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.slot{min-height:46px;border-radius:12px;border:1.5px solid #2e2e2e;background:#121212;color:var(--ink);font:500 15px Onest,sans-serif;cursor:pointer}
+.slot.on{background:var(--acc);border-color:var(--acc);color:#120806;font-weight:700}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:default}
+.ticket{background:#121212;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.ticket dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.ticket dt{color:var(--mut)}
+.ticket dd{margin:0;font-weight:700}
+.done{background:rgba(47,211,107,.12);border:1px solid rgba(47,211,107,.4);color:#bff3cf;border-radius:14px;padding:12px 14px;font-size:15px;display:none}
+.done.on{display:block}
+
+/* shop */
+.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:0}
+@media(max-width:960px){.shop{grid-template-columns:minmax(0,1fr)}}
+.goods{padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.goods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gd{background:#121212;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gd img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.gd>div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gd h3{font-size:17px;margin:0}
+.gd .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.gd .pr b{font:700 17px Geologica,sans-serif;white-space:nowrap}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#120806;font:700 22px Onest,sans-serif;cursor:pointer}
+.cart{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:960px){.cart{border-left:0;border-top:1px solid var(--line)}}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:15px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid #3a3a3a;background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.sum{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.sum.big{font:800 26px Geologica,sans-serif;border:0;padding:0}
+.empty{color:var(--mut);font-size:15px;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#121212;border-radius:999px;padding:4px}
+.seg button{min-height:42px;border-radius:999px;border:0;background:transparent;color:var(--mut);font:600 15px Onest,sans-serif;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+/* qr */
+.qr{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+@media(max-width:760px){.qr{grid-template-columns:minmax(0,1fr)}}
+.qrbox{width:260px;height:260px;border-radius:22px;background:#fff;display:grid;place-items:center;padding:18px;justify-self:center}
+.qrbox canvas,.qrbox img{width:100%!important;height:auto!important}
+.cols{display:flex;gap:8px;flex-wrap:wrap}
+.cols button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.cols button.on{border-color:var(--ink)}
+
+/* quiz */
+.quiz{padding:clamp(22px,3vw,40px);min-height:380px;display:flex;flex-direction:column}
+.prog{height:6px;border-radius:9px;background:#2a2a2a;overflow:hidden;margin-bottom:26px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.qn{font:700 clamp(24px,2.6vw,36px)/1.15 Geologica,sans-serif;letter-spacing:-.02em;margin-bottom:22px}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.ans{grid-template-columns:minmax(0,1fr)}}
+.an{text-align:left;min-height:64px;padding:14px 18px;border-radius:16px;border:1.5px solid #333;background:#121212;color:var(--ink);font:500 17px Onest,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.an:hover{border-color:var(--acc);background:#1d1411}
+.out{display:grid;gap:14px}
+.out .price{font:800 clamp(48px,6vw,80px)/1 Geologica,sans-serif;letter-spacing:-.04em;color:var(--acc)}
+
+.cta{background:var(--acc);color:#120806;text-align:center}
+.cta h2{font-size:clamp(36px,6vw,84px)}
+.cta p{margin:0 auto 26px;max-width:560px}
+.cta .btn{background:#120806;color:var(--ink)}
+.cta .btn:hover{background:var(--ink);color:#120806}
+footer{padding:26px max(5vw,16px);color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in-view{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Меню">
+  <div class="in">
+    <a class="logo" href="index.html"><i></i>Назар</a>
+    <a class="back" href="index.html">← На главную</a>
+    <a class="btn" href="index.html#contact">Обсудить сайт</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <h1>Что ещё умеет <span>ваш&nbsp;сайт</span></h1>
+    <p>Всё ниже работает по-настоящему: попробуйте. Любую из этих функций я могу добавить на ваш сайт, чтобы клиентам было удобнее, а вам приходило больше заявок.</p>
+    <div class="jump" id="jump"></div>
+  </div>
+</header>
+
+<section class="band" id="route">
+  <div class="in">
+    <div class="head rv">
+      <div><h2>Маршрут и доставка</h2><div class="use"><span>доставка еды</span><span>такси и грузоперевозки</span><span>выезд мастера</span></div></div>
+      <p class="mut">Клиент вводит два адреса или ставит точки на карте. Сайт строит маршрут по дорогам и сразу считает расстояние, время в пути и цену по вашему тарифу.</p>
+    </div>
+    <div class="box split rv">
+      <form class="side" id="rf">
+        <div><label for="ra"><span class="pin pa">A</span>Откуда</label><input id="ra" value="Витебск, улица Ленина 26" autocomplete="off"></div>
+        <div><label for="rb"><span class="pin pb">B</span>Куда</label><input id="rb" value="Витебск, проспект Строителей 11" autocomplete="off"></div>
+        <div class="row"><button class="btn" type="submit" id="rgo">Построить маршрут</button><button class="btn o" type="button" id="rswap" aria-label="Поменять адреса местами">⇅</button></div>
+        <p class="note">Или нажмите на карту: первый клик ставит точку A, второй — точку B.</p>
+        <div class="res" aria-live="polite">
+          <div><b id="rkm">—</b><small>км</small></div>
+          <div><b id="rmin">—</b><small>мин в пути</small></div>
+          <div class="hl"><b id="rprice">—</b><small>BYN доставка</small></div>
+        </div>
+        <div class="tar">
+          <div><label for="tbase">Подача, BYN</label><input id="tbase" type="number" min="0" step="0.5" value="4"></div>
+          <div><label for="tkm">За 1 км, BYN</label><input id="tkm" type="number" min="0" step="0.1" value="0.9"></div>
+        </div>
+        <div class="row"><a class="btn o s" id="ya" href="https://yandex.by/maps/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a><a class="btn o s" id="gm" href="https://www.google.com/maps" target="_blank" rel="noopener">В Google Maps</a></div>
+        <p class="note status" id="rmsg" role="status"></p>
+      </form>
+      <div class="map" id="map1"><div class="warn" id="warn1">Карта не загрузилась: в этом окне предпросмотра закрыт доступ к внешним картам. На настоящем сайте она работает.</div></div>
+    </div>
+    <p class="note" style="margin-top:14px">Тариф примерный, его можно поменять в полях выше. Карта: OpenStreetMap, маршруты: OSRM.</p>
+  </div>
+</section>
+
+<section class="band" id="places">
+  <div class="in">
+    <div class="head rv">
+      <div><h2>Точки на карте и «открыто сейчас»</h2><div class="use"><span>сеть кофеен</span><span>салоны</span><span>пункты выдачи</span></div></div>
+      <p class="mut">Все ваши адреса на одной карте. Сайт сам смотрит на часы и пишет, открыто ли сейчас и когда откроется.</p>
+    </div>
+    <div class="box split rv">
+      <div class="side"><div class="plist" id="plist"></div><p class="note">Точки и часы работы вымышленные, для примера.</p></div>
+      <div class="map" id="map2"><div class="warn" id="warn2">Карта не загрузилась: в этом окне предпросмотра закрыт доступ к внешним картам. На настоящем сайте она работает.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="booking">
+  <div class="in">
+    <div class="head rv">
+      <div><h2>Онлайн-запись</h2><div class="use"><span>маникюр и салоны</span><span>барбершоп</span><span>репетитор</span></div></div>
+      <p class="mut">Клиент выбирает услугу, день и свободное время, а заявка приходит вам в Telegram. Занятое время зачёркнуто, и записаться на него нельзя.</p>
+    </div>
+    <div class="box book rv">
+      <div>
+        <label>Услуга</label>
+        <div class="svcs" id="svcs"></div>
+        <label>День</label>
+        <div class="days" id="days"></div>
+        <label style="margin-top:18px">Время</label>
+        <div class="slots" id="slots"></div>
+      </div>
+      <form class="ticket" id="bf">
+        <h3>Ваша запись</h3>
+        <dl><dt>Услуга</dt><dd id="tS">—</dd><dt>Когда</dt><dd id="tW">выберите день и время</dd><dt>Цена</dt><dd id="tP">—</dd></dl>
+        <div><label for="bname">Имя</label><input id="bname" autocomplete="name" placeholder="Как к вам обращаться"></div>
+        <button class="btn" type="submit" id="bgo" disabled>Записаться</button>
+        <div class="done" id="bdone" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="in">
+    <div class="head rv">
+      <div><h2>Заказ с сайта</h2><div class="use"><span>кофейни и пекарни</span><span>доставка</span><span>магазин</span></div></div>
+      <p class="mut">Меню с корзиной: клиент собирает заказ, выбирает самовывоз или доставку и видит итоговую сумму. Готовый заказ приходит вам в мессенджер.</p>
+    </div>
+    <div class="box shop rv">
+      <div class="goods" id="goods"></div>
+      <form class="cart" id="cf">
+        <h3>Корзина</h3>
+        <div id="items"></div>
+        <div class="seg" role="group" aria-label="Способ получения"><button type="button" class="on" data-d="0">Самовывоз</button><button type="button" data-d="1">Доставка</button></div>
+        <p class="note" id="dnote"></p>
+        <div class="sum"><span>Товары</span><span id="cs">0 BYN</span></div>
+        <div class="sum" style="border:0;padding:0"><span>Доставка</span><span id="cd">0 BYN</span></div>
+        <div class="sum big"><span>Итого</span><span id="ct">0 BYN</span></div>
+        <button class="btn" type="submit" id="cgo" disabled>Оформить заказ</button>
+        <div class="done" id="cdone" role="status"></div>
+      </form>
+    </div>
+    <p class="note" style="margin-top:14px">Цены и позиции примерные, фото: Unsplash.</p>
+  </div>
+</section>
+
+<section class="band" id="qr">
+  <div class="in">
+    <div class="head rv">
+      <div><h2>QR-код на ваш сайт</h2><div class="use"><span>на столики</span><span>на визитки</span><span>на витрину</span></div></div>
+      <p class="mut">Клиент наводит камеру на наклейку и сразу попадает в ваше меню или прайс. Попробуйте: впишите любую ссылку.</p>
+    </div>
+    <div class="box qr rv">
+      <div style="display:grid;gap:16px">
+        <div><label for="qurl">Ссылка или текст</label><input id="qurl" value="https://t.me/gigantic536wall"></div>
+        <div><label>Цвет</label><div class="cols" id="cols"></div></div>
+        <div class="row"><a class="btn" id="qdl" href="#" download="qr-code.png">Скачать PNG</a></div>
+        <p class="note">Код обновляется сразу, пока вы печатаете.</p>
+      </div>
+      <div class="qrbox" id="qbox" aria-label="QR-код"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="quiz">
+  <div class="in">
+    <div class="head rv">
+      <div><h2>Квиз: какой сайт вам нужен</h2><div class="use"><span>подбор услуги</span><span>расчёт цены</span><span>больше заявок</span></div></div>
+      <p class="mut">Несколько простых вопросов вместо длинной формы. Такие опросы проходят охотнее, а в конце человек видит цену и оставляет заявку.</p>
+    </div>
+    <div class="box quiz rv" id="qz"></div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="in">
+    <h2>Хотите что-то из этого?</h2>
+    <p>Напишите, что вам нужно, и я скажу, сколько это будет стоить. Можно и то, чего здесь нет.</p>
+    <a class="btn" href="index.html#contact">Обсудить мой сайт</a>
+  </div>
+</section>
+
+<footer><div class="in"><span>© 2026 Назар. Сайты для бизнеса по всей Беларуси.</span><a href="index.html">← На главную</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => (Math.round(n * 10) / 10).toLocaleString('ru-RU');
+
+  /* jump links */
+  const secs = [['route', 'Маршрут'], ['places', 'Карта точек'], ['booking', 'Онлайн-запись'], ['shop', 'Корзина'], ['qr', 'QR-код'], ['quiz', 'Квиз']];
+  $('#jump').innerHTML = secs.map(([id, n], i) => `<a href="#${id}"><b>${i + 1}</b>${n}</a>`).join('');
+
+  /* reveal */
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); rio.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(el => rio.observe(el));
+
+  /* ---------- maps ---------- */
+  const hasL = !!window.L;
+  const tiles = () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
+  const icon = (t, c) => L.divIcon({ className: '', html: `<div class="mk" style="background:${c}"><span>${t}</span></div>`, iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -32] });
+  const watch = (layer, w) => { let bad = 0; layer.on('tileerror', () => { if (++bad > 2) $(w).classList.add('on'); }); };
+
+  // route
+  let pA = null, pB = null, mA = null, mB = null, line = null, km = null, mins = null, m1 = null;
+  const msg = t => { $('#rmsg').textContent = t; };
+  const price = () => {
+    if (km == null) return null;
+    return (+$('#tbase').value || 0) + km * (+$('#tkm').value || 0);
+  };
+  const showRes = () => {
+    $('#rkm').textContent = km == null ? '—' : fmt(km);
+    $('#rmin').textContent = mins == null ? '—' : Math.round(mins);
+    const p = price();
+    $('#rprice').textContent = p == null ? '—' : fmt(p);
+    updCart();
+  };
+  const links = () => {
+    if (!pA || !pB) return;
+    $('#ya').href = `https://yandex.by/maps/?rtext=${pA[0]},${pA[1]}~${pB[0]},${pB[1]}&rtt=auto`;
+    $('#gm').href = `https://www.google.com/maps/dir/?api=1&origin=${pA[0]},${pA[1]}&destination=${pB[0]},${pB[1]}&travelmode=driving`;
+  };
+  const geocode = async q => {
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=by&accept-language=ru&q=' + encodeURIComponent(q));
+    const j = await r.json();
+    if (!j.length) throw new Error('nf:' + q);
+    return [+j[0].lat, +j[0].lon];
+  };
+  const route = async () => {
+    if (!pA || !pB) return;
+    links();
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${pA[1]},${pA[0]};${pB[1]},${pB[0]}?overview=full&geometries=geojson`);
+    const j = await r.json();
+    if (!j.routes || !j.routes.length) throw new Error('route');
+    const rt = j.routes[0];
+    km = rt.distance / 1000; mins = rt.duration / 60;
+    if (m1) {
+      if (line) line.remove();
+      line = L.geoJSON(rt.geometry, { style: { color: '#ff4d1f', weight: 6, opacity: 0.9 } }).addTo(m1);
+      m1.fitBounds(line.getBounds(), { padding: [40, 40] });
+    }
+    showRes();
+  };
+  const setMarkers = () => {
+    if (!m1) return;
+    if (mA) mA.remove(); if (mB) mB.remove();
+    if (pA) mA = L.marker(pA, { icon: icon('A', '#2fd36b'), draggable: true }).addTo(m1).on('dragend', e => { const ll = e.target.getLatLng(); pA = [ll.lat, ll.lng]; $('#ra').value = 'Точка на карте'; run(route); });
+    if (pB) mB = L.marker(pB, { icon: icon('B', '#ff4d1f'), draggable: true }).addTo(m1).on('dragend', e => { const ll = e.target.getLatLng(); pB = [ll.lat, ll.lng]; $('#rb').value = 'Точка на карте'; run(route); });
+  };
+  const run = async fn => {
+    $('#rgo').disabled = true; msg('Строю маршрут…');
+    try { await fn(); msg('Готово. Точки можно перетаскивать.'); }
+    catch (e) {
+      const m = String(e.message || '');
+      if (m.startsWith('nf:')) msg('Не нашёл адрес «' + m.slice(3) + '». Добавьте город и номер дома.');
+      else msg('Не удалось получить маршрут: нет доступа к сервису карт. На опубликованном сайте он работает.');
+    }
+    $('#rgo').disabled = false;
+  };
+  $('#rf').addEventListener('submit', e => {
+    e.preventDefault();
+    run(async () => {
+      [pA, pB] = await Promise.all([geocode($('#ra').value), geocode($('#rb').value)]);
+      setMarkers(); await route();
+    });
+  });
+  $('#rswap').addEventListener('click', () => {
+    const a = $('#ra').value; $('#ra').value = $('#rb').value; $('#rb').value = a;
+    [pA, pB] = [pB, pA]; setMarkers(); if (pA && pB) run(route);
+  });
+  ['#tbase', '#tkm'].forEach(s => $(s).addEventListener('input', showRes));
+
+  if (hasL) {
+    m1 = L.map('map1', { scrollWheelZoom: false }).setView([55.19, 30.205], 13);
+    const t1 = tiles().addTo(m1); watch(t1, '#warn1');
+    let next = 'A';
+    m1.on('click', e => {
+      const p = [e.latlng.lat, e.latlng.lng];
+      if (next === 'A') { pA = p; $('#ra').value = 'Точка на карте'; next = 'B'; setMarkers(); msg('Теперь нажмите, куда ехать (точка B).'); if (pB) run(route); }
+      else { pB = p; $('#rb').value = 'Точка на карте'; next = 'A'; setMarkers(); run(route); }
+    });
+  } else { $('#warn1').classList.add('on'); }
+  // build the starting route
+  $('#rf').requestSubmit ? $('#rf').requestSubmit() : $('#rgo').click();
+
+  // places
+  const places = [
+    ['Кофейня на Ленина', 'ул. Ленина, центр', [55.1935, 30.2068], [8, 22], [10, 22]],
+    ['Кофейня у вокзала', 'Вокзальная площадь', [55.1803, 30.2252], [7, 21], [9, 21]],
+    ['Кофейня на Строителей', 'пр-т Строителей', [55.1700, 30.1610], [9, 20], [10, 20]],
+    ['Кофейня в Билево', 'мкр. Билево', [55.1575, 30.1980], [10, 19], [11, 18]]
+  ];
+  const isOpen = ([o, c]) => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= o && h < c; };
+  const status = pl => {
+    const d = new Date(), wk = d.getDay() === 0 || d.getDay() === 6, hrs = wk ? pl[4] : pl[3];
+    if (isOpen(hrs)) return ['open', `Открыто до ${hrs[1]}:00`];
+    const h = d.getHours();
+    return ['closed', h < hrs[0] ? `Откроется в ${hrs[0]}:00` : 'Закрыто до утра'];
+  };
+  let m2 = null, pms = [];
+  const drawPlaces = act => {
+    $('#plist').innerHTML = places.map((p, i) => {
+      const [c, t] = status(p);
+      return `<button type="button" class="pl${i === act ? ' on' : ''}" data-i="${i}"><b>${esc(p[0])}</b><small>${esc(p[1])} · будни ${p[3][0]}–${p[3][1]}, выходные ${p[4][0]}–${p[4][1]}</small><span class="st ${c}">${t}</span></button>`;
+    }).join('');
+  };
+  drawPlaces(-1);
+  $('#plist').addEventListener('click', e => {
+    const b = e.target.closest('.pl'); if (!b) return;
+    const i = +b.dataset.i; drawPlaces(i);
+    if (m2) { m2.flyTo(places[i][2], 15, { duration: 1 }); pms[i].openPopup(); }
+  });
+  setInterval(() => drawPlaces(+(document.querySelector('.pl.on') || { dataset: { i: -1 } }).dataset.i), 60000);
+  if (hasL) {
+    m2 = L.map('map2', { scrollWheelZoom: false }).setView([55.178, 30.2], 12);
+    const t2 = tiles().addTo(m2); watch(t2, '#warn2');
+    pms = places.map((p, i) => L.marker(p[2], { icon: icon(i + 1, '#ff4d1f') }).addTo(m2).bindPopup(`<b>${esc(p[0])}</b><br>${esc(status(p)[1])}`));
+    m2.fitBounds(L.latLngBounds(places.map(p => p[2])), { padding: [50, 50] });
+  } else { $('#warn2').classList.add('on'); }
+
+  /* ---------- booking ---------- */
+  const services = [['Маникюр', 35, 90], ['Маникюр + покрытие', 50, 120], ['Педикюр', 45, 90], ['Снятие покрытия', 10, 30]];
+  const B = { s: 1, d: null, t: null };
+  const wd = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  const mon = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const dates = Array.from({ length: 14 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() + i); return d; });
+  const times = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+  const busy = (d, t) => { const k = d.getDate() * 31 + times.indexOf(t) * 7 + d.getMonth(); return (k * 2654435761 >>> 0) % 10 < 4; };
+  const past = (d, t) => { const n = new Date(); const x = new Date(d); x.setHours(+t.slice(0, 2)); return x <= n; };
+  const drawB = () => {
+    $('#svcs').innerHTML = services.map((s, i) => `<button type="button" class="chip${i === B.s ? ' on' : ''}" data-s="${i}">${s[0]}</button>`).join('');
+    $('#days').innerHTML = dates.map((d, i) => `<button type="button" class="day${i === B.d ? ' on' : ''}" data-d="${i}" ${d.getDay() === 0 ? 'disabled' : ''} aria-label="${d.getDate()} ${mon[d.getMonth()]}">${wd[d.getDay()]}<b>${d.getDate()}</b></button>`).join('');
+    const d = B.d == null ? null : dates[B.d];
+    $('#slots').innerHTML = d ? times.map(t => `<button type="button" class="slot${t === B.t ? ' on' : ''}" data-t="${t}" ${busy(d, t) || past(d, t) ? 'disabled' : ''}>${t}</button>`).join('') : '<p class="note" style="grid-column:1/-1">Сначала выберите день. Воскресенье — выходной.</p>';
+    const s = services[B.s];
+    $('#tS').textContent = `${s[0]}, ${s[2]} мин`;
+    $('#tP').textContent = `${s[1]} BYN`;
+    $('#tW').textContent = d && B.t ? `${d.getDate()} ${mon[d.getMonth()]}, ${wd[d.getDay()]}, в ${B.t}` : 'выберите день и время';
+    $('#bgo').disabled = !(d && B.t);
+  };
+  $('#svcs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { B.s = +b.dataset.s; drawB(); } });
+  $('#days').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { B.d = +b.dataset.d; B.t = null; drawB(); } });
+  $('#slots').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { B.t = b.dataset.t; drawB(); } });
+  $('#bf').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#bname').value.trim();
+    const box = $('#bdone');
+    box.textContent = `${n ? n + ', это' : 'Это'} демо: на настоящем сайте мастер сразу получил бы в Telegram заявку «${$('#tS').textContent}, ${$('#tW').textContent}», а время стало бы занятым.`;
+    box.classList.add('on');
+  });
+  drawB();
+
+  /* ---------- shop ---------- */
+  const goods = [
+    ['Капучино', 6.5, 'cappuccino'], ['Латте', 7, 'latte'], ['Раф', 8, 'raf'],
+    ['Круассан', 4.5, 'croissant'], ['Чизкейк', 9, 'cheesecake'], ['Морковный торт', 8.5, 'carrotcake']
+  ];
+  const cart = {}; let deliv = 0;
+  $('#goods').innerHTML = goods.map(([n, p, img], i) => `<div class="gd"><img src="works/kofeinya-dvina/img/${img}.jpg" alt="${n}" loading="lazy"><div><h3>${n}</h3><div class="pr"><b>${fmt(p)} BYN</b><button type="button" class="add" data-a="${i}" aria-label="Добавить: ${n}">+</button></div></div></div>`).join('');
+  const updCart = () => {
+    const ids = Object.keys(cart).filter(k => cart[k] > 0);
+    $('#items').innerHTML = ids.length ? ids.map(k => `<div class="ci"><span>${goods[k][0]}</span><div class="qty"><button type="button" data-q="${k}" data-v="-1" aria-label="Меньше">−</button><b>${cart[k]}</b><button type="button" data-q="${k}" data-v="1" aria-label="Больше">+</button></div><b>${fmt(goods[k][1] * cart[k])}</b></div>`).join('') : '<p class="empty">Пока пусто. Нажмите «+» у любой позиции.</p>';
+    const sub = ids.reduce((s, k) => s + goods[k][1] * cart[k], 0);
+    const p = price();
+    const dv = deliv ? (sub >= 40 ? 0 : (p == null ? 5 : p)) : 0;
+    $('#dnote').textContent = deliv ? (sub >= 40 ? 'От 40 BYN доставка бесплатно.' : p == null ? 'Доставка 5 BYN. От 40 BYN бесплатно.' : `Цена доставки взята из маршрута выше (${fmt(km)} км). От 40 BYN бесплатно.`) : 'Заберёте сами, без доплаты.';
+    $('#cs').textContent = fmt(sub) + ' BYN';
+    $('#cd').textContent = fmt(dv) + ' BYN';
+    $('#ct').textContent = fmt(sub + dv) + ' BYN';
+    $('#cgo').disabled = !ids.length;
+  };
+  $('#goods').addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    cart[b.dataset.a] = (cart[b.dataset.a] || 0) + 1; updCart();
+    b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 300 });
+  });
+  $('#items').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { cart[b.dataset.q] = Math.max(0, cart[b.dataset.q] + +b.dataset.v); updCart(); } });
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); deliv = +b.dataset.d; updCart();
+  }));
+  $('#cf').addEventListener('submit', e => {
+    e.preventDefault();
+    $('#cdone').textContent = `Это демо: на настоящем сайте заказ на ${$('#ct').textContent} сразу пришёл бы владельцу в Telegram или Viber.`;
+    $('#cdone').classList.add('on');
+  });
+  updCart();
+
+  /* ---------- QR ---------- */
+  const colors = ['#120806', '#ff4d1f', '#0b5cff', '#1f7a4d', '#b83a62'];
+  let qc = colors[0], qt;
+  $('#cols').innerHTML = colors.map((c, i) => `<button type="button" style="background:${c}" data-c="${c}" class="${i ? '' : 'on'}" aria-label="Цвет ${i + 1}"></button>`).join('');
+  const drawQR = () => {
+    const box = $('#qbox'); box.innerHTML = '';
+    const v = $('#qurl').value.trim() || ' ';
+    if (!window.QRCode) { box.textContent = 'Библиотека QR не загрузилась'; return; }
+    new QRCode(box, { text: v, width: 512, height: 512, colorDark: qc, colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    const cv = box.querySelector('canvas'); if (cv) $('#qdl').href = cv.toDataURL('image/png');
+  };
+  $('#qurl').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(drawQR, 200); });
+  $('#cols').addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return; qc = b.dataset.c;
+    document.querySelectorAll('#cols button').forEach(x => x.classList.toggle('on', x === b)); drawQR();
+  });
+  drawQR();
+
+  /* ---------- quiz ---------- */
+  const Q = [
+    ['Чем вы занимаетесь?', [['Кафе, кофейня, еда', 'food'], ['Салон, маникюр, барбер', 'beauty'], ['Ремонт, мастер на выезд', 'service'], ['Другое', 'other']]],
+    ['Что должно быть на сайте?', [['Просто информация и контакты', 1], ['Услуги и цены', 2], ['Меню или прайс + запись/заказ', 3], ['Пока не знаю', 2]]],
+    ['Есть ли у вас фото работ или заведения?', [['Да, много', 0], ['Есть немного', 0], ['Нет, нужно подобрать', 0]]],
+    ['Когда нужен сайт?', [['Как можно скорее', 0], ['В течение месяца', 0], ['Просто присматриваюсь', 0]]]
+  ];
+  const plans = { 1: ['Сайт-визитка', 70, '3–4 дня'], 2: ['Лендинг', 120, '4–6 дней'], 3: ['Сайт для бизнеса', 170, '6–8 дней'] };
+  const extra = { food: 'меню с фото и корзину заказа', beauty: 'прайс и онлайн-запись', service: 'калькулятор цены и карту выезда', other: 'то, что нужно именно вам' };
+  let qi = 0, A = [];
+  const drawQ = () => {
+    const box = $('#qz');
+    if (qi < Q.length) {
+      const [q, as] = Q[qi];
+      box.innerHTML = `<div class="prog"><i style="width:${qi / Q.length * 100}%"></i></div><p class="mut" style="margin:0 0 8px">Вопрос ${qi + 1} из ${Q.length}</p><div class="qn">${q}</div><div class="ans">${as.map((a, i) => `<button type="button" class="an" data-i="${i}">${a[0]}</button>`).join('')}</div>${qi ? '<button type="button" class="btn o s" id="qback" style="margin-top:20px;align-self:flex-start">← Назад</button>' : ''}`;
+    } else {
+      const lvl = A[1] === 3 || (A[0] === 'beauty' || A[0] === 'food') && A[1] === 2 ? 3 : A[1];
+      const [n, p, d] = plans[lvl];
+      const ph = A[2] === 'Нет, нужно подобрать' ? ' Фото подберу сам, бесплатно.' : '';
+      box.innerHTML = `<div class="prog"><i style="width:100%"></i></div><div class="out"><p class="mut" style="margin:0">Вам подойдёт</p><div class="qn" style="margin:0">${n}</div><div class="price">от ${p} BYN</div><p style="margin:0">Срок: ${d}. ${lvl === 1 ? 'Сделаю страницу о вас с кнопками мессенджеров и картой.' : 'Добавлю ' + extra[A[0]] + '.'}${ph}</p><div class="row" style="max-width:520px"><a class="btn" href="index.html#contact">Обсудить этот вариант</a><button type="button" class="btn o" id="qagain">Пройти заново</button></div></div>`;
+    }
+    const bar = box.querySelector('.prog i'); if (bar && qi < Q.length) requestAnimationFrame(() => { bar.style.width = ((qi) / Q.length * 100) + '%'; });
+  };
+  $('#qz').addEventListener('click', e => {
+    const a = e.target.closest('.an');
+    if (a) { const v = Q[qi][1][+a.dataset.i]; A[qi] = qi === 2 ? v[0] : v[1]; qi++; drawQ(); return; }
+    if (e.target.id === 'qback') { qi--; drawQ(); }
+    if (e.target.id === 'qagain') { qi = 0; A = []; drawQ(); }
+  });
+  drawQ();
+}
+</script>
+</body>
+</html>
