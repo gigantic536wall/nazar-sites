@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Грузоперевозки в Витебске — переезды, грузчики, доставка</title>
+<meta name="description" content="Грузоперевозки по Витебску, области и Беларуси. Квартирные и офисные переезды, грузчики, доставка стройматериалов, вывоз мусора. Подача от 30 минут.">
+<style>
+  :root{
+    --bg:#f6f5f2; --card:#fff; --ink:#1c1f24; --muted:#5d6470;
+    --accent:#f2a516; --accent-dark:#d68c00; --dark:#1f2a37; --line:#e4e1da;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin-bottom:12px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:10px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:.15s}
+  .btn-main{background:var(--accent);color:#1c1f24}
+  .btn-main:hover{background:var(--accent-dark)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{border-color:#fff}
+  .btn-viber{background:#7360f2;color:#fff}
+  .btn-tg{background:#2aa3e0;color:#fff}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(31,42,55,.96);color:#fff;backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+  .logo svg{flex:none}
+  .menu{display:flex;gap:24px;font-size:15px}
+  .menu a{text-decoration:none;opacity:.85}
+  .menu a:hover{opacity:1;color:var(--accent)}
+  .phone{font-weight:700;text-decoration:none;white-space:nowrap}
+  @media(max-width:860px){.menu{display:none}}
+
+  /* hero */
+  .hero{background:linear-gradient(120deg,#1f2a37 0%,#2c3b4d 100%);color:#fff;padding:80px 0 90px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+  .badge{display:inline-block;background:rgba(242,165,22,.15);color:var(--accent);padding:6px 14px;border-radius:30px;font-size:14px;font-weight:600;margin-bottom:18px}
+  .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin-bottom:18px}
+  .hero h1 span{color:var(--accent)}
+  .hero p{font-size:18px;opacity:.85;margin-bottom:28px;max-width:520px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-facts{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}
+  .hero-facts b{display:block;font-size:26px;color:var(--accent)}
+  .hero-facts small{opacity:.75;font-size:14px}
+  .truck-art{width:100%;max-width:480px;justify-self:end}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.truck-art{justify-self:center;max-width:360px}}
+
+  /* services */
+  .grid{display:grid;gap:20px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{font-size:19px;margin:14px 0 8px}
+  .card p{color:var(--muted);font-size:15px}
+  .ico{width:48px;height:48px;border-radius:12px;background:#fff4dc;display:grid;place-items:center}
+
+  /* fleet */
+  .fleet{background:#fff}
+  .truck{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+  .truck .photo{aspect-ratio:16/10;background:repeating-linear-gradient(45deg,#e9e6df 0 14px,#efede7 14px 28px);display:grid;place-items:center;color:#9a958a;font-size:14px;text-align:center}
+  .truck .body{padding:22px;flex:1;display:flex;flex-direction:column}
+  .truck h3{font-size:20px;margin-bottom:10px}
+  .specs{list-style:none;font-size:15px;color:var(--muted);margin-bottom:16px}
+  .specs li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0}
+  .specs b{color:var(--ink);font-weight:600}
+  .price{margin-top:auto;font-size:22px;font-weight:700}
+  .price small{font-size:14px;color:var(--muted);font-weight:400}
+
+  /* prices */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+  th{background:var(--dark);color:#fff;font-weight:600}
+  td:last-child{font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .note{font-size:14px;color:var(--muted);margin-top:14px}
+
+  /* calc */
+  .calc{background:var(--dark);color:#fff;border-radius:var(--radius);padding:34px;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .calc h3{font-size:24px;margin-bottom:6px}
+  .calc p{opacity:.75;font-size:15px}
+  .calc label{display:block;font-size:14px;opacity:.8;margin:14px 0 6px}
+  .calc select,.calc input[type=range]{width:100%}
+  .calc select{padding:11px;border-radius:8px;border:0;font-size:15px}
+  .calc .row{display:flex;justify-content:space-between;font-size:14px}
+  .total{font-size:34px;font-weight:800;color:var(--accent);margin-top:18px}
+  .check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;opacity:.9}
+  @media(max-width:760px){.calc{grid-template-columns:1fr}}
+
+  /* steps */
+  .steps{counter-reset:s}
+  .step{position:relative;padding-top:58px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--accent);font-weight:800;display:grid;place-items:center;font-size:18px}
+  .step h3{font-size:18px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* why */
+  .why{background:#fff}
+  .why-item{display:flex;gap:14px}
+  .why-item svg{flex:none;margin-top:3px}
+  .why-item h3{font-size:17px;margin-bottom:4px}
+  .why-item p{color:var(--muted);font-size:15px}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent-dark)}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+  /* contacts */
+  .contact{background:var(--dark);color:#fff}
+  .contact .lead{color:rgba(255,255,255,.7)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .contact-list{list-style:none;font-size:17px}
+  .contact-list li{margin-bottom:16px}
+  .contact-list small{display:block;opacity:.6;font-size:13px}
+  .contact-list a{text-decoration:none;font-weight:600}
+  .msg-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:28px}
+  form h3{margin-bottom:16px}
+  form input,form textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:12px}
+  form textarea{min-height:90px;resize:vertical}
+  form .btn{width:100%;justify-content:center}
+  form small{display:block;color:var(--muted);margin-top:10px;font-size:13px}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+  footer{background:#161e28;color:rgba(255,255,255,.55);font-size:14px;padding:22px 0;text-align:center}
+
+  /* mobile call button */
+  .fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;width:58px;height:58px;border-radius:50%;background:var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.25);place-items:center}
+  @media(max-width:760px){.fab{display:grid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f2a516" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      Грузоперевозки Витебск
+    </a>
+    <nav class="menu">
+      <a href="#services">Услуги</a>
+      <a href="#fleet">Автопарк</a>
+      <a href="#prices">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+375290000000">+375 (29) 000-00-00</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">Витебск · область · вся Беларусь</span>
+      <h1>Грузоперевозки и переезды <span>без лишних хлопот</span></h1>
+      <p>Перевезём мебель, технику, стройматериалы и всё остальное. Аккуратные грузчики, честная почасовая оплата, подача машины от 30 минут.</p>
+      <div class="hero-btns">
+        <a href="tel:+375290000000" class="btn btn-main">Позвонить</a>
+        <a href="#contacts" class="btn btn-ghost">Оставить заявку</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>30 мин</b><small>подача по городу</small></div>
+        <div><b>7 дней</b><small>в неделю, без выходных</small></div>
+        <div><b>от 35 BYN</b><small>за час работы</small></div>
+      </div>
+    </div>
+    <!-- Иллюстрация грузовика (заменится фото клиента) -->
+    <svg class="truck-art" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="240" cy="262" rx="210" ry="12" fill="rgba(0,0,0,.25)"/>
+      <rect x="30" y="70" width="270" height="160" rx="8" fill="#f2f2ef"/>
+      <rect x="30" y="70" width="270" height="22" rx="8" fill="#e2e0da"/>
+      <text x="165" y="168" text-anchor="middle" font-family="Segoe UI,Arial" font-weight="800" font-size="30" fill="#1f2a37">ГРУЗО</text>
+      <text x="165" y="198" text-anchor="middle" font-family="Segoe UI,Arial" font-weight="800" font-size="20" fill="#f2a516">ПЕРЕВОЗКИ</text>
+      <path d="M300 120h80l50 50v60H300z" fill="#f2a516"/>
+      <path d="M318 134h58l36 36h-94z" fill="#bcd9ee"/>
+      <rect x="300" y="200" width="130" height="10" fill="#d68c00"/>
+      <rect x="424" y="196" width="14" height="22" rx="3" fill="#fff3c4"/>
+      <rect x="22" y="225" width="420" height="12" rx="4" fill="#2a2f36"/>
+      <g fill="#1b1f24"><circle cx="100" cy="240" r="28"/><circle cx="370" cy="240" r="28"/></g>
+      <g fill="#9aa3ad"><circle cx="100" cy="240" r="11"/><circle cx="370" cy="240" r="11"/></g>
+    </svg>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Что перевозим</h2>
+    <p class="lead">Берёмся за заказы любого размера — от одного дивана до полного переезда офиса.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d68c00" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h3>Квартирные переезды</h3><p>Разберём и соберём мебель, упакуем хрупкое, поднимем и спустим с любого этажа.</p></div>
+      <div class="card"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d68c00" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3"/></svg></div><h3>Офисные переезды</h3><p>Перевезём технику, документы и мебель в выходные или вечером, чтобы не останавливать работу.</p></div>
+      <div class="card"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d68c00" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div><h3>Услуги грузчиков</h3><p>Крепкие и аккуратные ребята. Можно заказать отдельно, без машины.</p></div>
+      <div class="card"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d68c00" stroke-width="2"><path d="M2 20h20M5 20V10l7-5 7 5v10"/><path d="M9 20v-6h6v6"/></svg></div><h3>Стройматериалы</h3><p>Доставка из строительных магазинов и баз: плитка, гипсокартон, сухие смеси, пиломатериалы.</p></div>
+      <div class="card"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d68c00" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></div><h3>Вывоз мусора и мебели</h3><p>Вывезем старую мебель, строительный мусор после ремонта, хлам из гаража или подвала.</p></div>
+      <div class="card"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d68c00" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg></div><h3>Межгород по Беларуси</h3><p>Минск, Полоцк, Новополоцк, Орша, Могилёв и другие города. Цена за километр, без скрытых доплат.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fleet" class="fleet">
+  <div class="wrap">
+    <h2>Наши машины</h2>
+    <p class="lead">Подберём машину под объём груза, чтобы вы не переплачивали за лишнее место.</p>
+    <div class="grid g3">
+      <div class="truck">
+        <div class="photo">Фото машины<br>(добавим ваше)</div>
+        <div class="body">
+          <h3>Газель тент</h3>
+          <ul class="specs">
+            <li>Грузоподъёмность <b>1,5 т</b></li>
+            <li>Кузов <b>3 × 1,9 × 1,8 м</b></li>
+            <li>Объём <b>10 м³</b></li>
+          </ul>
+          <div class="price">от 35 BYN <small>/ час</small></div>
+        </div>
+      </div>
+      <div class="truck">
+        <div class="photo">Фото машины<br>(добавим ваше)</div>
+        <div class="body">
+          <h3>Газель удлинённая</h3>
+          <ul class="specs">
+            <li>Грузоподъёмность <b>2 т</b></li>
+            <li>Кузов <b>4,2 × 2 × 2 м</b></li>
+            <li>Объём <b>16 м³</b></li>
+          </ul>
+          <div class="price">от 40 BYN <small>/ час</small></div>
+        </div>
+      </div>
+      <div class="truck">
+        <div class="photo">Фото машины<br>(добавим ваше)</div>
+        <div class="body">
+          <h3>Грузовик 5 т</h3>
+          <ul class="specs">
+            <li>Грузоподъёмность <b>5 т</b></li>
+            <li>Кузов <b>6 × 2,4 × 2,3 м</b></li>
+            <li>Объём <b>33 м³</b></li>
+          </ul>
+          <div class="price">от 55 BYN <small>/ час</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Цены</h2>
+    <p class="lead">Минимальный заказ — 2 часа. Время считаем с момента подачи машины.</p>
+    <table>
+      <tr><th>Услуга</th><th>Стоимость</th></tr>
+      <tr><td>Газель по Витебску</td><td>от 35 BYN/час</td></tr>
+      <tr><td>Грузчик</td><td>от 15 BYN/час</td></tr>
+      <tr><td>Квартирный переезд «под ключ» (1-комн.)</td><td>от 150 BYN</td></tr>
+      <tr><td>Вывоз мусора (машина)</td><td>от 80 BYN</td></tr>
+      <tr><td>Междугородние перевозки</td><td>от 1,2 BYN/км</td></tr>
+    </table>
+    <p class="note">* Цены примерные. Точную стоимость назовём по телефону, когда узнаем объём и адреса.</p>
+
+    <div class="calc">
+      <div>
+        <h3>Быстрый расчёт</h3>
+        <p>Прикиньте стоимость перевозки по Витебску за пару секунд.</p>
+        <label for="car">Машина</label>
+        <select id="car">
+          <option value="35">Газель тент — 35 BYN/ч</option>
+          <option value="40">Газель удлинённая — 40 BYN/ч</option>
+          <option value="55">Грузовик 5 т — 55 BYN/ч</option>
+        </select>
+        <label for="hours">Время работы</label>
+        <input type="range" id="hours" min="2" max="8" value="2">
+        <div class="row"><span>2 ч</span><span id="hoursVal">2 часа</span><span>8 ч</span></div>
+        <label class="check"><input type="checkbox" id="movers"> Нужны 2 грузчика</label>
+      </div>
+      <div>
+        <p>Примерная стоимость</p>
+        <div class="total" id="total">70 BYN</div>
+        <p style="margin:8px 0 20px">Окончательную цену подтвердит диспетчер.</p>
+        <a href="#contacts" class="btn btn-main">Заказать машину</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <h2>Как мы работаем</h2>
+    <p class="lead">Четыре простых шага — и ваш груз на месте.</p>
+    <div class="grid g3 steps" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="step"><h3>Звонок или заявка</h3><p>Рассказываете, что и куда везти. Отвечаем быстро, даже в выходные.</p></div>
+      <div class="step"><h3>Расчёт цены</h3><p>Подбираем машину и называем стоимость заранее — без сюрпризов.</p></div>
+      <div class="step"><h3>Погрузка и перевозка</h3><p>Приезжаем вовремя, аккуратно грузим и закрепляем вещи в кузове.</p></div>
+      <div class="step"><h3>Оплата по факту</h3><p>Наличными или переводом на карту — после того, как всё выгрузили.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Почему выбирают нас</h2>
+    <p class="lead">Работаем в Витебске и хорошо знаем город — подъезды, дворы и пробки.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px">
+      <div class="why-item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2a516" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><div><h3>Цена не меняется в пути</h3><p>Договорились — значит, договорились. Никаких доплат «за этаж» без предупреждения.</p></div></div>
+      <div class="why-item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2a516" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><div><h3>Бережно к вещам</h3><p>Ремни, плёнка и одеяла для мебели — всегда с собой в машине.</p></div></div>
+      <div class="why-item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2a516" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><div><h3>Без выходных</h3><p>Работаем каждый день, можно заказать машину на раннее утро или вечер.</p></div></div>
+      <div class="why-item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2a516" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><div><h3>Работаем с организациями</h3><p>Договор, безналичный расчёт и закрывающие документы для юрлиц.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2>Частые вопросы</h2>
+    <p class="lead">Если не нашли ответ — просто позвоните или напишите в Viber.</p>
+    <details><summary>Как быстро подадите машину?</summary><p>По Витебску обычно в течение 30–60 минут после звонка, если машина свободна. Лучше заказывать заранее — хотя бы за день.</p></details>
+    <details><summary>Входит ли погрузка в стоимость машины?</summary><p>Водитель помогает с погрузкой небольших вещей. Для мебели, техники и переездов лучше заказать грузчиков — это отдельная услуга.</p></details>
+    <details><summary>Как оплачивается работа?</summary><p>Наличными или переводом на карту после окончания работы. Для организаций — безналичный расчёт по договору.</p></details>
+    <details><summary>Возите ли в другие города?</summary><p>Да, по всей Беларуси. Стоимость считаем по километражу, назовём её сразу при заказе.</p></details>
+    <details><summary>Что если груз не влезет в машину?</summary><p>Подскажем нужную машину ещё при звонке. Если объём окажется больше, сделаем второй рейс или пришлём машину побольше.</p></details>
+  </div>
+</section>
+
+<section id="contacts" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Закажите машину</h2>
+      <p class="lead">Позвоните, напишите в мессенджер или оставьте заявку — перезвоним в течение 10 минут.</p>
+      <ul class="contact-list">
+        <li><small>Телефон</small><a href="tel:+375290000000">+375 (29) 000-00-00</a></li>
+        <li><small>Город</small>Витебск и Витебская область</li>
+        <li><small>Время работы</small>Ежедневно, 7:00 – 22:00</li>
+      </ul>
+      <div class="msg-btns">
+        <a class="btn btn-viber" href="viber://chat?number=%2B375290000000">Viber</a>
+        <a class="btn btn-tg" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <form id="order">
+      <h3>Заявка на перевозку</h3>
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="tel" name="phone" placeholder="Телефон" required>
+      <textarea name="text" placeholder="Что и куда везём? Например: диван и холодильник, ул. Ленина → Билево"></textarea>
+      <button class="btn btn-main" type="submit">Отправить заявку</button>
+      <small>Это тестовая версия сайта — заявки пока никуда не отправляются.</small>
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 Грузоперевозки Витебск · Перевозки по городу, области и Беларуси</footer>
+
+<a class="fab" href="tel:+375290000000" aria-label="Позвонить">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c1f24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+</a>
+
+<script>
+  const car = document.getElementById('car'), hours = document.getElementById('hours'),
+        movers = document.getElementById('movers'), total = document.getElementById('total'),
+        hoursVal = document.getElementById('hoursVal');
+  function word(n){ return n===1?'час':(n>=2&&n<=4?'часа':'часов'); }
+  function calc(){
+    const h = +hours.value;
+    let sum = +car.value * h + (movers.checked ? 2 * 15 * h : 0);
+    hoursVal.textContent = h + ' ' + word(h);
+    total.textContent = sum + ' BYN';
+  }
+  [car, hours, movers].forEach(el => el.addEventListener('input', calc));
+  calc();
+  document.getElementById('order').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.innerHTML = '<h3>Спасибо!</h3><p style="color:#5d6470">Заявка принята. Мы перезвоним в ближайшее время.</p>';
+  });
+</script>
+</body>
+</html>
